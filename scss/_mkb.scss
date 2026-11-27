@@ -1,0 +1,185 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Sections for the mkb / Buildroom landing page
+
+// New headings are longer sentences; 40px wraps to four lines on a phone
+@media(max-width: 575px) {
+  section h2.section-heading {
+    font-size: 30px;
+  }
+}
+
+.section-intro {
+  max-width: 680px;
+  margin: -16px auto 44px;
+  text-align: center;
+  font-size: 17px;
+  color: #4b5563;
+}
+
+// Hero additions
+.masthead-accent {
+  color: $accent-bright;
+}
+
+.masthead-sub {
+  margin-bottom: 14px;
+}
+
+// The hero heading is a full question now, longer than the old name
+@media(max-width: 575px) {
+  .masthead-name {
+    font-size: 28px;
+  }
+}
+
+.masthead-points {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 36px;
+
+  li {
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 8px;
+    font-size: 17px;
+    color: $text-on-dark;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 6px;
+      width: 8px;
+      height: 14px;
+      border: solid $accent-bright;
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+    }
+  }
+}
+
+// Werkwijze (Buildroom)
+.workflow {
+  background: $white;
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media(min-width: 640px) {
+  .steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media(min-width: 992px) {
+  .steps { grid-template-columns: repeat(5, 1fr); }
+}
+
+.step {
+  background: #f8fafc;
+  border: 1px solid #c5d3e8;
+  border-top: 3px solid $primary;
+  border-radius: 12px;
+  padding: 22px 20px;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: $navy-dark;
+  color: $primary;
+  font-weight: 700;
+  margin-bottom: 12px;
+  @include heading-font;
+}
+
+.step-title {
+  font-size: 16px;
+  color: $navy-dark;
+  margin-bottom: 8px;
+}
+
+.step-text {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #4b5563;
+  margin: 0;
+}
+
+.workflow-more {
+  text-align: center;
+  margin: 36px 0 0;
+  font-weight: 600;
+  @include heading-font;
+
+  a { color: #15803d; }
+}
+
+// Tussen-CTA
+section.cta-band {
+  padding: 56px 0;
+  color: $text-on-dark;
+  background: linear-gradient(135deg, $navy-mid 0%, $navy-dark 100%);
+}
+
+.cta-band__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  flex-wrap: wrap;
+}
+
+.cta-band__title {
+  font-size: 28px;
+  color: $white;
+  margin-bottom: 6px;
+}
+
+.cta-band__text {
+  margin: 0;
+  color: rgba($text-on-dark, 0.8);
+}
+
+// Waarom bij mij
+.why {
+  background: #f8fafc;
+}
+
+// Contact additions
+.contact-intro {
+  max-width: 640px;
+  margin: 0 auto 56px;
+  color: rgba($white, 0.85);
+  font-size: 17px;
+}
+
+// Four inputs on the left now (was three): keep the textarea level with them
+@media(min-width: 768px) {
+  section#contact .form-group textarea.form-control {
+    height: 338px;
+  }
+}
+
+.contact-direct {
+  margin: 20px 0 0;
+  color: rgba($white, 0.8);
+
+  a { color: $accent-bright; }
+}
+
+// Topbar text is a link to the Buildroom section
+a.availability-topbar__text {
+  color: $navy-dark;
+  text-decoration: none;
+  &:hover { color: $navy-dark; text-decoration: underline; }
+}
