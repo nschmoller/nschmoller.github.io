@@ -85,7 +85,7 @@
               <img src="img/header.jpg" alt="Niek Schmoller">
             </div>
             <div class="masthead-badge">
-              <div class="masthead-badge-years">18</div>
+              <div class="masthead-badge-years">19</div>
               <div class="masthead-badge-label">jaar ervaring</div>
             </div>
           </div>
@@ -330,8 +330,14 @@
         </div>
         <div class="row">
           <div class="col-lg-12">
-            <form action="https://formspree.io/niek.schmoller+formspree@gmail.com" method="POST">
-              <input type="hidden" name="_language" value="nl">
+            <div id="contact-status" class="contact-status" role="status" hidden></div>
+            <!-- Handled by Buildroom (own server), which mails info@schmoller.nl and
+                 redirects back to https://schmoller.nl/?contact=verzonden#contact (or ?contact=fout). -->
+            <form action="https://buildroom.schmoller.nl/contact_requests" method="POST">
+              <div class="contact-hp" aria-hidden="true">
+                <label for="website">Laat dit veld leeg</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
               <div class="row">
                 <div class="col-md-6">
                   <div class="form-group">
@@ -359,7 +365,7 @@
                 </div>
                 <div class="col-lg-12 text-center">
                   <button class="btn btn-primary btn-xl text-uppercase" type="submit">Verstuur</button>
-                  <p class="contact-direct">Liever direct? <a href="mailto:info@schmoller.nl">info@schmoller.nl</a> of <a href="tel:0613383656">06 13 38 36 56</a></p>
+                  <p class="contact-direct">Liever bellen? <a href="tel:0613383656">06 13 38 36 56</a></p>
                 </div>
               </div>
             </form>
@@ -381,7 +387,8 @@
             <div class="footer-contact">
               <a href="mailto:info@schmoller.nl">info@schmoller.nl</a><br>
               <a href="tel:0613383656">06 13 38 36 56</a><br>
-              <a href="https://buildroom.schmoller.nl/">Buildroom, klantportaal</a>
+              <a href="https://buildroom.schmoller.nl/">Buildroom, klantportaal</a><br>
+              <a href="/algemene-voorwaarden-v1.0.pdf">Algemene Voorwaarden (versie 1.0, 14-03-2024)</a>
             </div>
           </div>
           <div class="col-md-4 text-center text-md-end">

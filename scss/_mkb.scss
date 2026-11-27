@@ -170,6 +170,36 @@ section.cta-band {
   }
 }
 
+// Honeypot for spam bots: off-screen, not display:none (some bots skip those)
+.contact-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-status {
+  max-width: 640px;
+  margin: 0 auto 32px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+
+  &--success {
+    background: rgba($primary, 0.15);
+    border: 1px solid $primary;
+    color: $white;
+  }
+
+  &--error {
+    background: rgba(#ef4444, 0.15);
+    border: 1px solid #ef4444;
+    color: $white;
+  }
+}
+
 .contact-direct {
   margin: 20px 0 0;
   color: rgba($white, 0.8);

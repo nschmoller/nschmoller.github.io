@@ -7,3 +7,4 @@ import * as bootstrap from 'bootstrap';
 window.bootstrap = bootstrap;
 
 import '../js/agency.js';
+import '../js/contact-status.js';
