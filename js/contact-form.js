@@ -11,4 +11,6 @@ if (form) {
     field.value = Math.floor(performance.now() / 1000);
     form.append(field);
   });
+
+  document.getElementById('contact-no-script').hidden = true;
 }
