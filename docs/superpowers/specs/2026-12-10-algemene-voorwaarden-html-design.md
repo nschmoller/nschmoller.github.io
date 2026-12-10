@@ -96,4 +96,6 @@ gelijk blijft).
 | Sitemap | pagina + PDF / alleen pagina | alleen de pagina; PDF-entry vervangen | pagina is de hoofdversie voor Google; PDF via knop bereikbaar | makkelijk |
 | Footer op AV-pagina | gedeelde include / kopie van home-footer | kopie in het sjabloon, links naar `/#sectie` | statische site zonder include-mechanisme; één extra plek om bij te werken als de footer wijzigt | makkelijk |
 | Stijl AV-pagina | hele `agency.scss` / eigen entry | eigen entry `scss/av.scss` (fonts, base, global, footer, legal) | geen home-CSS (masthead, timeline…) op de AV-pagina | makkelijk |
+| Tekst gewijzigd zonder nieuwe versie (uit review) | alleen PDF-bestaan checken / vingerafdruk per versie | vingerafdruk (sha256 van de geparste tekst, zonder versie/opmaak) in `content/algemene-voorwaarden-versions.json`, gezet door `av:pdf`; build faalt bij verschil, dev waarschuwt | anders toont de pagina tekst die niet in de PDF staat die klanten kregen | makkelijk |
+| Inline Markdown (uit review) | renderen / weigeren | weigeren (`**`, `[..](..)`, `\`-escapes, backticks); harde spaties = spatie | pandoc rendert het in de PDF, de HTML zou het letterlijk tonen | makkelijk |
 | Versie op home-footer | "versie 1.0" laten staan / weglaten | weggelaten; versie staat op de AV-pagina zelf | anders moet home bij elke nieuwe versie met de hand mee | makkelijk |
