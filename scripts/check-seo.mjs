@@ -110,6 +110,16 @@ const checks = [
     },
   },
   {
+    name: 'contact-background',
+    run: () => {
+      // image-set(type()) loses its plain url() fallback after minification; use one plain WebP url.
+      const css = readdirSync(join(dist, 'assets')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(dist, 'assets', f), 'utf8')).join('');
+      const rule = css.match(/#contact\{[^}]*\}/)?.[0] ?? '';
+      if (/image-set/.test(rule)) return 'contact background uses image-set (no fallback after minify)';
+      return /background-image:url\([^)]*map-image-[^)]*\.webp\)/.test(rule) || 'contact background is not a plain WebP url()';
+    },
+  },
+  {
     name: 'jsonld-parses',
     run: () => {
       const blocks = jsonLdBlocks();
