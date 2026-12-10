@@ -76,6 +76,60 @@
           "sameAs": ["https://www.linkedin.com/in/niekschmoller/"]
         },
         {
+          "@type": "FAQPage",
+          "@id": "https://schmoller.nl/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Wat kost maatwerksoftware?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ik werk op uurbasis: € 95 per uur voor grotere opdrachten en € 120 per uur voor kleine opdrachten en advies, exclusief btw. We maken eerst samen een plan waarin je software is verdeeld in onderdelen, zodat je vooraf weet waar je aan toe bent. Elke week zie je de gemaakte uren naast je budget."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Hoe snel kan ik iets gebruiken?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Meestal kun je binnen twee weken het eerste onderdeel uitproberen in een testversie. Je hoeft niet te wachten tot alles af is: elk onderdeel gaat live zodra jij het hebt goedgekeurd."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Moet ik verstand hebben van software?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nee. Voor elk onderdeel krijg je een kort voorstel in gewone taal, met ontwerpen van de schermen. Jij keurt het goed of schrijft wat er anders moet."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Kan het samenwerken met de systemen die ik al heb?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ja. Systemen die nu los van elkaar staan, laat ik met elkaar praten, zodat overtypen en heen-en-weer mailen verdwijnt. Ik kan ook verder bouwen aan software die je al hebt."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Wat als er na oplevering iets niet werkt?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Op maatwerksoftware zit drie maanden garantie op gebreken na levering. Daarna kun je onderhoud afnemen per uur of voor een vaste prijs per maand."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Werk je alleen in Enschede en Twente?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ik werk vanuit Enschede voor bedrijven in heel Twente en daarbuiten. In de regio kom ik graag persoonlijk langs, of je komt bij mij op kantoor een kop koffie drinken. Verder loopt de samenwerking via Buildroom, dus afstand maakt weinig uit."
+              }
+            }
+          ]
+        },
+        {
           "@type": "WebSite",
           "@id": "https://schmoller.nl/#website",
           "url": "https://schmoller.nl/",
@@ -387,6 +441,40 @@
       </div>
     </section>
 
+    <!-- Veelgestelde vragen -->
+    <section id="faq" class="faq">
+      <div class="wrap">
+        <h2 class="section-heading">Veelgestelde vragen</h2>
+        <span class="divider"></span>
+        <div class="faq__list">
+          <details class="faq__item" open>
+            <summary class="faq__question">Wat kost maatwerksoftware?</summary>
+            <p class="faq__answer">Ik werk op uurbasis: € 95 per uur voor grotere opdrachten en € 120 per uur voor kleine opdrachten en advies, exclusief btw. We maken eerst samen een plan waarin je software is verdeeld in onderdelen, zodat je vooraf weet waar je aan toe bent. Elke week zie je de gemaakte uren naast je budget.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Hoe snel kan ik iets gebruiken?</summary>
+            <p class="faq__answer">Meestal kun je binnen twee weken het eerste onderdeel uitproberen in een testversie. Je hoeft niet te wachten tot alles af is: elk onderdeel gaat live zodra jij het hebt goedgekeurd.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Moet ik verstand hebben van software?</summary>
+            <p class="faq__answer">Nee. Voor elk onderdeel krijg je een kort voorstel in gewone taal, met ontwerpen van de schermen. Jij keurt het goed of schrijft wat er anders moet.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Kan het samenwerken met de systemen die ik al heb?</summary>
+            <p class="faq__answer">Ja. Systemen die nu los van elkaar staan, laat ik met elkaar praten, zodat overtypen en heen-en-weer mailen verdwijnt. Ik kan ook verder bouwen aan software die je al hebt.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Wat als er na oplevering iets niet werkt?</summary>
+            <p class="faq__answer">Op maatwerksoftware zit drie maanden garantie op gebreken na levering. Daarna kun je onderhoud afnemen per uur of voor een vaste prijs per maand.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Werk je alleen in Enschede en Twente?</summary>
+            <p class="faq__answer">Ik werk vanuit Enschede voor bedrijven in heel Twente en daarbuiten. In de regio kom ik graag persoonlijk langs, of je komt bij mij op kantoor een kop koffie drinken. Verder loopt de samenwerking via Buildroom, dus afstand maakt weinig uit.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact -->
     <section id="contact">
       <div class="wrap">
@@ -425,7 +513,7 @@
             <div>
               <div class="field">
                 <label class="sr-only" for="message">Wat wil je laten maken?</label>
-                <textarea class="field__input" id="message" name="message" placeholder="Wat wil je laten maken? *" required="required"></textarea>
+                <textarea class="field__input" id="message" name="message" placeholder="Wat wil je laten maken?"></textarea>
               </div>
             </div>
             <div class="contact-form__actions">

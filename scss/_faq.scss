@@ -1,0 +1,88 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Veelgestelde vragen: native <details>, works without JS
+.faq {
+  background: #f8fafc;
+}
+
+.faq__list {
+  max-width: 780px;
+  margin: 40px auto 0;
+  background: $white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba($navy-dark, 0.05);
+}
+
+.faq__item + .faq__item {
+  border-top: 1px solid #e2e8f0;
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 16px 24px;
+  cursor: pointer;
+  list-style: none;
+  @include heading-font;
+  font-size: 17px;
+  font-weight: 700;
+  color: $navy-dark;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  // Plus that turns into a minus when open
+  &::after {
+    content: "+";
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba($primary, 0.1);
+    color: $primary-text;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  &:hover {
+    color: $primary-text;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: -2px;
+    border-radius: 14px;
+  }
+}
+
+.faq__item[open] > .faq__question::after {
+  content: "−";
+}
+
+.faq__answer {
+  margin: 0;
+  padding: 0 24px 20px;
+  font-size: 16px;
+  color: #4b5563;
+}
+
+@media (max-width: 575px) {
+  .faq__question {
+    padding: 14px 18px;
+    font-size: 16px;
+  }
+
+  .faq__answer {
+    padding: 0 18px 18px;
+  }
+}

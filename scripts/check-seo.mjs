@@ -134,6 +134,32 @@ const checks = [
     run: () => /Enschede/.test(readDist('llms.txt') ?? '') && /Twente/.test(readDist('llms.txt') ?? '') || 'llms.txt lacks Enschede/Twente',
   },
   {
+    name: 'faq',
+    run: () => {
+      const sec = html.split('id="faq"')[1]?.split('</section>')[0];
+      if (!sec) return 'no <section id="faq">';
+      const qs = [...sec.matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+      if (qs.length !== 6) return `expected 6 FAQ questions, found ${qs.length}`;
+      if (qs.some((q) => /eigenaar/i.test(q))) return 'ownership question must stay out';
+      const faq = graph().find((n) => n['@type'] === 'FAQPage');
+      if (!faq) return 'no FAQPage in JSON-LD';
+      const ldQs = faq.mainEntity.map((q) => q.name);
+      const diff = qs.filter((q) => !ldQs.includes(q));
+      if (diff.length || ldQs.length !== qs.length) return `FAQPage questions differ from visible ones: ${diff.join(' | ')}`;
+      if (!/€ 95 per uur/.test(sec) || !/€ 120 per uur/.test(sec)) return 'rates missing from FAQ';
+      return html.indexOf('id="faq"') < html.indexOf('id="contact"') || 'FAQ must come before contact';
+    },
+  },
+  {
+    name: 'message-optional',
+    run: () => {
+      const ta = html.match(/<textarea[^>]*id="message"[^>]*>/)?.[0];
+      if (!ta) return 'no #message textarea';
+      if (/\srequired/.test(ta)) return '#message is still required';
+      return !/placeholder="[^"]*\*"/.test(ta) || 'placeholder still marks it required (*)';
+    },
+  },
+  {
     name: 'jsonld-parses',
     run: () => {
       const blocks = jsonLdBlocks();
