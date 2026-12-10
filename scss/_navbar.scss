@@ -269,3 +269,49 @@ html:not(.js) {
     }
   }
 }
+
+// Buildroom is a product, not a section of the page: it sits after the
+// section links, behind a thin divider, with its own logo mark.
+.site-nav__link--product {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.site-nav__mark {
+  flex: none;
+}
+
+@media (max-width: 991.98px) {
+  .site-nav__item--product {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba($white, 0.15);
+  }
+}
+
+@media (min-width: 992px) {
+  .site-nav__item--product {
+    display: flex;
+    align-items: center;
+    margin-left: 0.75rem;
+    padding-left: 0.75rem;
+  }
+  // A short divider at text height, not the full height of the bar.
+  .site-nav__item--product::before {
+    content: "";
+    width: 1px;
+    height: 1.5rem;
+    margin-right: 0.75rem;
+    background: rgba($white, 0.25);
+  }
+}
+
+// Phones and tablets: the bar shows the logo from the start, instead of fading
+// it in once the masthead logo scrolls away (that hand-off is desktop only).
+@media (max-width: 991.98px) {
+  .site-nav__logo {
+    opacity: 1;
+    transform: none;
+  }
+}
