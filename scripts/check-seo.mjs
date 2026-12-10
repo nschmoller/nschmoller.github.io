@@ -55,7 +55,8 @@ const checks = [
     run: () => {
       const xml = readDist('sitemap.xml');
       if (!xml) return 'dist/sitemap.xml missing';
-      return xml.includes(`<loc>${SITE}</loc>`) || 'home <loc> missing';
+      if (!xml.includes(`<loc>${SITE}</loc>`)) return 'home <loc> missing';
+      return xml.includes(`<loc>${SITE}algemene-voorwaarden/</loc>`) || 'algemene-voorwaarden <loc> missing';
     },
   },
   {
@@ -65,6 +66,7 @@ const checks = [
       if (!txt) return 'dist/llms.txt missing';
       if (!txt.startsWith('# Schmoller Agile Development')) return 'llms.txt must start with "# Schmoller Agile Development"';
       if (!txt.includes('info@schmoller.nl')) return 'contact email missing';
+      if (!txt.includes(`(${SITE}algemene-voorwaarden/)`)) return 'algemene voorwaarden link missing';
       // Lighthouse llms-txt audit requires Markdown links
       return /\[[^\]]+\]\(https?:\/\/[^)]+\)/.test(txt) || 'no Markdown links';
     },
@@ -167,7 +169,7 @@ const checks = [
       const f = html.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0];
       if (!f) return 'no <footer class="site-footer">';
       const missing = ['#aanbod', '#werkwijze', '#ervaring', '#faq', '#contact', 'mailto:info@schmoller.nl', 'tel:0613383656',
-        'https://buildroom.schmoller.nl/', '/algemene-voorwaarden-v1.0.pdf', 'https://www.linkedin.com/in/niekschmoller/', '#page-top']
+        'https://buildroom.schmoller.nl/', '/algemene-voorwaarden/', 'https://www.linkedin.com/in/niekschmoller/', '#page-top']
         .filter((h) => !f.includes(`href="${h}"`));
       if (missing.length) return `footer links missing: ${missing.join(', ')}`;
       if (!/Enschede/.test(f) || !/heel Nederland/.test(f)) return 'footer blurb must name Enschede and heel Nederland';
@@ -265,6 +267,26 @@ const checks = [
       if (!preload) return 'no preload for the Montserrat woff2';
       return (/as="font"/.test(preload) && /type="font\/woff2"/.test(preload) && /\scrossorigin/.test(preload)) || 'font preload lacks as="font", type="font/woff2" or crossorigin';
     },
+  },
+  {
+    name: 'av-page',
+    run: () => {
+      const av = readDist('algemene-voorwaarden/index.html');
+      if (!av) return 'dist/algemene-voorwaarden/index.html missing';
+      if (!av.includes(`<link rel="canonical" href="${SITE}algemene-voorwaarden/">`)) return 'canonical missing';
+      if (/<link[^>]*rel="stylesheet"/i.test(av)) return '<link rel="stylesheet"> not inlined';
+      if (!/<style[\s>]/.test(av.split('</head>')[0])) return 'no <style> in <head>';
+      if (av.includes('<!--av:')) return 'unfilled av: placeholder';
+      const articles = (av.match(/class="av-article"/g) ?? []).length;
+      if (articles !== 15) return `expected 15 articles, found ${articles}`;
+      const pdf = av.match(/class="btn av-download__btn" href="\/([^"]+\.pdf)"/)?.[1];
+      if (!pdf) return 'no Download PDF link';
+      return existsSync(distFile(pdf)) || `dist/${pdf} missing`;
+    },
+  },
+  {
+    name: 'old-av-pdf-url',
+    run: () => existsSync(distFile('algemene-voorwaarden-v1.0.pdf')) || 'dist/algemene-voorwaarden-v1.0.pdf missing (sent quotes link to it)',
   },
 ];
 

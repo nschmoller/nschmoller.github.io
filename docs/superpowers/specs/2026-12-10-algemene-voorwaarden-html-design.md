@@ -93,3 +93,7 @@ gelijk blijft).
 | Markdown-parser | `marked` / eigen omzetting | eigen omzetting, faalt hard bij onbekende regels | vast formaat, ankers per lid, geen dependency | makkelijk |
 | v1.0-PDF opnieuw genereren | ja / nee | nee, bestaand bestand blijft | al naar klanten gestuurd | makkelijk |
 | Bestandsnaam bron | Drive-naam / `algemene-voorwaarden.md` | `content/algemene-voorwaarden.md` | past bij URL en PDF-naam | triviaal |
+| Sitemap | pagina + PDF / alleen pagina | alleen de pagina; PDF-entry vervangen | pagina is de hoofdversie voor Google; PDF via knop bereikbaar | makkelijk |
+| Footer op AV-pagina | gedeelde include / kopie van home-footer | kopie in het sjabloon, links naar `/#sectie` | statische site zonder include-mechanisme; één extra plek om bij te werken als de footer wijzigt | makkelijk |
+| Stijl AV-pagina | hele `agency.scss` / eigen entry | eigen entry `scss/av.scss` (fonts, base, global, footer, legal) | geen home-CSS (masthead, timeline…) op de AV-pagina | makkelijk |
+| Versie op home-footer | "versie 1.0" laten staan / weglaten | weggelaten; versie staat op de AV-pagina zelf | anders moet home bij elke nieuwe versie met de hand mee | makkelijk |
