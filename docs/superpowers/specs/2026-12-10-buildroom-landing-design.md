@@ -189,6 +189,9 @@ live, or `/nl` and `/en` point at a 404.
 | D15 | English nav/footer labels | Leave Dutch / translate | Translate the short labels myself (no new body copy) | An English page with a Dutch footer looks broken; labels are trivial | Yes |
 | D16 | Who builds the Buildroom change | This session / separate Buildroom feature | Separate feature from the control room, after 002 is live | User's choice; its own repo, tests and deploy order | Yes |
 | D13 | Structured data | `SoftwareApplication` / `WebPage` + breadcrumb | `WebPage` + `BreadcrumbList` | Buildroom is not sold on its own | Yes |
+| D17 | NL meta description | Locale text (166 chars) / trimmed | "…je ziet elk onderdeel vóór de bouw en krijgt…" (153 chars) | Google cuts off around 160 chars; meaning unchanged, body copy untouched | No |
+| D18 | CSS entry file name | `scss/buildroom.scss` / `scss/buildroom-page.scss` | `buildroom-page.scss` | Sass resolved `@use "buildroom"` to the entry itself (module loop) | No |
+| D19 | Language switch look | Flags / text links | Plain "NL EN" text links after the Buildroom group, current one white and bold, other dimmed | Flags mean countries, not languages; smallest thing that fits the nav | No |
 
 ## Verification
 

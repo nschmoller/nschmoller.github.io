@@ -24,6 +24,7 @@ const readPage = (rel) => {
 // Contents of the inline <style> blocks of a built page.
 const pageCss = (page) => [...page.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('');
 const BUILDROOM_PAGES = ['buildroom/index.html'];
+const BUILDROOM_URLS = { nl: `${SITE}buildroom/`, en: `${SITE}en/buildroom/` };
 
 const checks = [
   {
@@ -236,14 +237,7 @@ const checks = [
   {
     name: 'no-external-hosts',
     run: () => {
-      // Resources the page loads (not links the visitor follows, canonical, meta or JSON-LD).
-      const tags = html.match(/<(link|script|img|source|iframe)\b[^>]*>/gi) ?? [];
-      const external = tags
-        .filter((t) => !/rel="canonical"/.test(t))
-        .filter((t) => /\s(src|href|srcset)="(https?:)?\/\//i.test(t));
-      if (external.length) return `external resources: ${external.map((t) => t.slice(0, 80)).join(' | ')}`;
-      const cssExternal = builtCss().match(/(@import|url\()\s*["']?(https?:)?\/\/[^)"';]*/gi);
-      return !cssExternal || `external url in CSS: ${cssExternal.join(', ')}`;
+      return externalResources(html, builtCss());
     },
   },
   {
@@ -303,6 +297,13 @@ const checks = [
     name: 'old-av-pdf-url',
     run: () => existsSync(distFile('algemene-voorwaarden-v1.0.pdf')) || 'dist/algemene-voorwaarden-v1.0.pdf missing (sent quotes link to it)',
   },
+  ...pageChecks({
+    file: 'buildroom/index.html',
+    lang: 'nl',
+    url: BUILDROOM_URLS.nl,
+    title: 'Buildroom: controle over je maatwerksoftware · Schmoller Agile Development',
+    ogLocale: 'nl_NL',
+  }),
   { name: 'buildroom-built', run: () => !!readPage('buildroom/index.html') },
   {
     name: 'buildroom-css-inlined',
@@ -343,6 +344,83 @@ const checks = [
     },
   },
 ];
+
+// Resources a page loads from another host (not links the visitor follows, canonical, meta or JSON-LD).
+function externalResources(page, css) {
+  const tags = page.match(/<(link|script|img|source|iframe)\b[^>]*>/gi) ?? [];
+  const external = tags
+    .filter((t) => !/rel="(canonical|alternate)"/.test(t))
+    .filter((t) => /\s(src|href|srcset)="(https?:)?\/\//i.test(t));
+  if (external.length) return `external resources: ${external.map((t) => t.slice(0, 80)).join(' | ')}`;
+  const cssExternal = css.match(/(@import|url\()\s*["']?(https?:)?\/\/[^)"';]*/gi);
+  return !cssExternal || `external url in CSS: ${cssExternal.join(', ')}`;
+}
+
+// Checks every Buildroom language page must pass. Names are prefixed with the file.
+function pageChecks({ file, lang, url, title, ogLocale }) {
+  const page = () => readPage(file);
+  const pmeta = (attr, name) => {
+    const tag = page().match(new RegExp(`<meta[^>]*${attr}="${name}"[^>]*>`, 'i'))?.[0];
+    return tag?.match(/content="([^"]*)"/i)?.[1];
+  };
+  const pgraph = () =>
+    [...page().matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1])['@graph'] ?? []);
+  const c = (name, run) => ({ name: `${file}-${name}`, run });
+  return [
+    c('lang', () => page().includes(`<html lang="${lang}">`) || `<html lang="${lang}"> missing`),
+    c('title', () => {
+      const t = page().match(/<title>([^<]*)<\/title>/)?.[1];
+      return t === title || `title is "${t}"`;
+    }),
+    c('description', () => {
+      const d = pmeta('name', 'description') ?? '';
+      return (d.length > 0 && d.length <= 160) || `description length ${d.length} (want 1–160)`;
+    }),
+    c('canonical', () => page().includes(`<link rel="canonical" href="${url}">`) || 'canonical missing or wrong'),
+    c('og', () => {
+      if (pmeta('property', 'og:url') !== url) return `og:url is ${pmeta('property', 'og:url')}`;
+      if (pmeta('property', 'og:image') !== `${SITE}og-image.jpg`) return 'og:image wrong';
+      if (pmeta('property', 'og:locale') !== ogLocale) return `og:locale is ${pmeta('property', 'og:locale')}`;
+      return pmeta('name', 'twitter:card') === 'summary_large_image' || 'twitter:card not summary_large_image';
+    }),
+    c('hreflang', () => {
+      const links = [...page().matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => `${m[1]}=${m[2]}`).sort();
+      const want = [`en=${BUILDROOM_URLS.en}`, `nl=${BUILDROOM_URLS.nl}`, `x-default=${BUILDROOM_URLS.nl}`];
+      return JSON.stringify(links) === JSON.stringify(want) || `hreflang links: ${links.join(', ')}`;
+    }),
+    c('jsonld', () => {
+      const g = pgraph();
+      const wp = g.find((n) => n['@type'] === 'WebPage');
+      if (!wp) return 'no WebPage';
+      if (wp.url !== url) return `WebPage url is ${wp.url}`;
+      if (wp.inLanguage !== lang) return `WebPage inLanguage is ${wp.inLanguage}`;
+      if (wp.isPartOf?.['@id'] !== `${SITE}#website`) return 'WebPage.isPartOf is not the site #website';
+      if (wp.about?.['@id'] !== `${SITE}#business`) return 'WebPage.about is not #business';
+      const bc = g.find((n) => n['@type'] === 'BreadcrumbList');
+      const items = (bc?.itemListElement ?? []).map((i) => i.item);
+      return JSON.stringify(items) === JSON.stringify([SITE, url]) || `breadcrumb items: ${items.join(', ')}`;
+    }),
+    c('main-landmark', () => (page().match(/<main[\s>]/g) ?? []).length === 1 || 'expected exactly one <main>'),
+    c('no-external-hosts', () => externalResources(page(), pageCss(page()))),
+    c('no-mockup-marker', () => !/MOCKUP/.test(page()) || 'MOCKUP marker still in page'),
+    c('login-link', () => /<a[^>]*href="https:\/\/buildroom\.schmoller\.nl\/session\/new"/.test(page()) || 'no login link'),
+    c('lang-switch', () => {
+      const nav = page().match(/<nav class="site-nav"[\s\S]*?<\/nav>/)?.[0] ?? '';
+      for (const [l, u] of Object.entries(BUILDROOM_URLS)) {
+        const path = u.slice(SITE.length - 1);
+        const a = nav.match(new RegExp(`<a[^>]*href="${path}"[^>]*hreflang="${l}"[^>]*>|<a[^>]*hreflang="${l}"[^>]*href="${path}"[^>]*>`))?.[0];
+        if (!a) return `no ${l.toUpperCase()} switch link to ${path} with hreflang`;
+        if ((l === lang) !== /aria-current="true"/.test(a)) return `aria-current wrong on ${l.toUpperCase()} switch`;
+      }
+      return true;
+    }),
+    c('footer', () => {
+      const f = page().match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0] ?? '';
+      const missing = ['/buildroom/', 'https://buildroom.schmoller.nl/'].filter((h) => !f.includes(`href="${h}"`));
+      return missing.length === 0 || `footer links missing: ${missing.join(', ')}`;
+    }),
+  ];
+}
 
 // All CSS the built page uses: stylesheet assets plus inline <style> blocks.
 function builtCss() {

@@ -43,7 +43,35 @@ body.page-buildroom {
   font-weight: 600;
 }
 
+// NL / EN switch: two short links side by side, the current language highlighted.
+.site-nav__lang {
+  display: flex;
+  gap: 1em;
+}
+
+.site-nav__link.site-nav__lang-link {
+  color: rgba($white, 0.6);
+
+  &[aria-current="true"] {
+    color: $white;
+    font-weight: 600;
+  }
+
+  &:hover {
+    color: $primary;
+  }
+}
+
 @media (min-width: 992px) {
+  .site-nav__lang {
+    gap: 0;
+  }
+
+  .page-buildroom .site-nav__link.site-nav__lang-link {
+    padding-left: 0.35em;
+    padding-right: 0.35em;
+  }
+
   .page-buildroom .site-nav__list {
     align-items: center;
   }
