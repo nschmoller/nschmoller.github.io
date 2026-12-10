@@ -60,7 +60,7 @@
     border: 1.5px solid rgba($primary, 0.25);
   }
 
-  i {
+  .icon {
     font-size: 20px;
     color: $primary;
   }
@@ -96,6 +96,6 @@
   padding: 3px 10px;
   border-radius: 999px;
   background: rgba($primary, 0.08);
-  color: color.adjust($primary, $lightness: -10%);
+  color: $primary-text;
   border: 1px solid rgba($primary, 0.2);
 }

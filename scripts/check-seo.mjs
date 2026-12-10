@@ -1,6 +1,6 @@
 // SEO/GEO checks against the built site in dist/. Run after `vite build`.
 // Usage: npm run check:seo
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const SITE = 'https://schmoller.nl/';
@@ -64,7 +64,9 @@ const checks = [
       const txt = readDist('llms.txt');
       if (!txt) return 'dist/llms.txt missing';
       if (!txt.startsWith('# Schmoller Agile Development')) return 'llms.txt must start with "# Schmoller Agile Development"';
-      return txt.includes('info@schmoller.nl') || 'contact email missing';
+      if (!txt.includes('info@schmoller.nl')) return 'contact email missing';
+      // Lighthouse llms-txt audit requires Markdown links
+      return /\[[^\]]+\]\(https?:\/\/[^)]+\)/.test(txt) || 'no Markdown links';
     },
   },
   {
@@ -82,6 +84,29 @@ const checks = [
       if (d.length > 160) return `description is ${d.length} chars (max 160)`;
       if (!/maatwerksoftware/i.test(d)) return 'description lacks "maatwerksoftware"';
       return /laten maken/i.test(d) || 'description lacks "laten maken"';
+    },
+  },
+  {
+    name: 'main-landmark',
+    run: () => (html.match(/<main[\s>]/g) ?? []).length === 1 || 'expected exactly one <main>',
+  },
+  {
+    name: 'no-icon-font',
+    run: () => {
+      const assets = readdirSync(join(dist, 'assets'));
+      const fonts = assets.filter((f) => /^fa-.*\.woff2$/.test(f));
+      if (fonts.length) return `icon fonts still shipped: ${fonts.join(', ')}`;
+      if (/<i class="fa-/.test(html)) return '<i class="fa-…"> icons still in HTML';
+      return true;
+    },
+  },
+  {
+    name: 'images-webp',
+    run: () => {
+      const missing = ['header', 'edition'].filter(
+        (n) => !new RegExp(`<source[^>]*srcset="/assets/${n}-[^"]+\\.webp"[^>]*type="image/webp"`).test(html),
+      );
+      return missing.length === 0 || `no WebP <source> for: ${missing.join(', ')}`;
     },
   },
   {

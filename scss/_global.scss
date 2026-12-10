@@ -13,6 +13,18 @@ p {
   line-height: 1.75;
 }
 
+// <picture> only switches the image format; let the <img> size itself as before
+picture {
+  display: contents;
+}
+
+// Inline SVG icons (replaces the Font Awesome icon font)
+.icon {
+  display: inline-block;
+  vertical-align: -0.125em;
+  overflow: visible;
+}
+
 a {
   color: $primary;
   &:hover {

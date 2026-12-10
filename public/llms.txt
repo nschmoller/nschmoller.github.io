@@ -10,7 +10,7 @@
 
 ## Werkwijze
 
-Elk project loopt via Buildroom (https://buildroom.schmoller.nl/). Elk onderdeel doorloopt vijf stappen:
+Elk project loopt via [Buildroom](https://buildroom.schmoller.nl/), het klantportaal. Elk onderdeel doorloopt vijf stappen:
 
 1. Samen een plan: de software wordt verdeeld in onderdelen die een voor een gebouwd worden.
 2. Eerst een voorstel: per onderdeel een kort voorstel in gewone taal, met ontwerpen van de schermen, dat de klant goedkeurt.
@@ -27,8 +27,8 @@ Elk project loopt via Buildroom (https://buildroom.schmoller.nl/). Elk onderdeel
 
 ## Contact
 
-- E-mail: info@schmoller.nl
+- E-mail: [info@schmoller.nl](mailto:info@schmoller.nl)
 - Telefoon: 06 13 38 36 56
-- Website: https://schmoller.nl/
-- LinkedIn: https://www.linkedin.com/in/niekschmoller/
-- Algemene Voorwaarden: https://schmoller.nl/algemene-voorwaarden-v1.0.pdf
+- [Website](https://schmoller.nl/)
+- [LinkedIn van Niek Schmoller](https://www.linkedin.com/in/niekschmoller/)
+- [Algemene Voorwaarden (versie 1.0)](https://schmoller.nl/algemene-voorwaarden-v1.0.pdf)

@@ -102,6 +102,7 @@
 
   img {
     width: 100%;
+    height: auto;
     display: block;
   }
 }
@@ -112,7 +113,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: color.adjust($primary, $lightness: -10%);
+  color: $primary-text;
   margin-bottom: 8px;
   display: block;
 }
@@ -131,7 +132,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #9ca3af;
+  color: #6b7280;
   margin-bottom: 16px;
   padding-bottom: 10px;
   border-bottom: 1px solid #c5d3e8;
@@ -185,7 +186,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: color.adjust($primary, $lightness: -10%);
+  color: $primary-text;
   margin-bottom: 2px;
 }
 

@@ -5,6 +5,7 @@
 section#contact {
   background-color: $navy-dark;
   background-image: url('../img/map-image.png');
+  background-image: image-set(url('../img/map-image.webp') type('image/webp'), url('../img/map-image.png') type('image/png'));
   background-repeat: no-repeat;
   background-position: center;
   .section-heading {

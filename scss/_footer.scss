@@ -39,10 +39,11 @@ footer {
 // Footer contact info
 .footer-contact {
   font-size: 13px;
-  line-height: 1.8;
+  line-height: 26px; // keeps each link a 24px+ touch target
   color: #4b5563;
   @include heading-font;
   a {
+    display: inline-block;
     color: #4b5563;
     &:hover { color: $primary; }
   }
