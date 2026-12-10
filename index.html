@@ -33,6 +33,54 @@
     <!-- Custom styles for this template -->
     <link href="/src/main.js" rel="modulepreload">
 
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://schmoller.nl/#business",
+          "name": "Schmoller Agile Development",
+          "description": "Maatwerksoftware voor het mkb: webapplicaties, klantportalen, koppelingen en automatisering. Je ziet elk onderdeel voordat het gebouwd wordt en volgt de voortgang in Buildroom, het klantportaal.",
+          "url": "https://schmoller.nl/",
+          "logo": "https://schmoller.nl/apple-touch-icon.png",
+          "image": "https://schmoller.nl/og-image.jpg",
+          "email": "info@schmoller.nl",
+          "telephone": "+31613383656",
+          "areaServed": { "@type": "Country", "name": "Nederland" },
+          "founder": { "@id": "https://schmoller.nl/#niek" },
+          "knowsAbout": ["Maatwerksoftware", "Webapplicaties", "Klantportalen", "Koppelingen en automatisering", "Ruby on Rails", "PHP", "React", "Angular"],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Wat ik voor je bouw",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Webapplicaties en portalen", "description": "Een klantportaal, een boekingssysteem of een eigen online dienst die precies doet wat jij nodig hebt." } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Koppelingen en automatisering", "description": "Systemen die nu los van elkaar staan, praten met elkaar. Overtypen en heen-en-weer mailen verdwijnt." } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bestaande software verbeteren", "description": "Bestaande software uitzoeken, verder ontwikkelen of opknappen." } }
+            ]
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://schmoller.nl/#niek",
+          "name": "Niek Schmoller",
+          "jobTitle": "Softwareontwikkelaar",
+          "image": "https://schmoller.nl/og-image.jpg",
+          "worksFor": { "@id": "https://schmoller.nl/#business" },
+          "sameAs": ["https://www.linkedin.com/in/niekschmoller/"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://schmoller.nl/#website",
+          "url": "https://schmoller.nl/",
+          "name": "Schmoller Agile Development",
+          "inLanguage": "nl",
+          "publisher": { "@id": "https://schmoller.nl/#business" }
+        }
+      ]
+    }
+    </script>
+
   </head>
 
   <body id="page-top">

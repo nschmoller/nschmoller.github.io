@@ -67,7 +67,51 @@ const checks = [
       return txt.includes('info@schmoller.nl') || 'contact email missing';
     },
   },
+  {
+    name: 'jsonld-parses',
+    run: () => {
+      const blocks = jsonLdBlocks();
+      if (!blocks.length) return 'no ld+json block';
+      blocks.forEach((b) => JSON.parse(b));
+      return true;
+    },
+  },
+  {
+    name: 'jsonld-types',
+    run: () => {
+      const types = graph().map((n) => n['@type']);
+      const missing = ['ProfessionalService', 'Person', 'WebSite'].filter((t) => !types.includes(t));
+      return missing.length === 0 || `missing types: ${missing.join(', ')}`;
+    },
+  },
+  {
+    name: 'jsonld-business',
+    run: () => {
+      const b = graph().find((n) => n['@type'] === 'ProfessionalService');
+      if (!b) return 'no ProfessionalService';
+      if (b.url !== SITE) return `url is ${b.url}`;
+      if (b.telephone !== '+31613383656') return `telephone is ${b.telephone}`;
+      if (b.email !== 'info@schmoller.nl') return `email is ${b.email}`;
+      if (b.areaServed?.name !== 'Nederland') return 'areaServed not Nederland';
+      if (b.founder?.['@id'] !== `${SITE}#niek`) return 'founder not #niek';
+      const offered = (b.hasOfferCatalog?.itemListElement ?? []).map((o) => o.itemOffered?.name);
+      const missing = serviceTitles().filter((t) => !offered.includes(t));
+      return missing.length === 0 || `services missing from offer catalog: ${missing.join(', ')}`;
+    },
+  },
 ];
+
+function jsonLdBlocks() {
+  return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+}
+function graph() {
+  return jsonLdBlocks().flatMap((b) => JSON.parse(b)['@graph'] ?? []);
+}
+// The three service h3s in the "Wat ik voor je bouw" (#aanbod) section.
+function serviceTitles() {
+  const aanbod = html.split('id="aanbod"')[1].split('</section>')[0];
+  return [...aanbod.matchAll(/<h3 class="service-title">([^<]+)<\/h3>/g)].map((m) => m[1]);
+}
 
 let failed = 0;
 for (const c of checks) {
