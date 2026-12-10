@@ -40,6 +40,33 @@ const checks = [
     name: 'canonical',
     run: () => html.includes(`<link rel="canonical" href="${SITE}">`) || 'canonical missing',
   },
+  {
+    name: 'robots',
+    run: () => {
+      const txt = readDist('robots.txt');
+      if (!txt) return 'dist/robots.txt missing';
+      if (!txt.includes(`Sitemap: ${SITE}sitemap.xml`)) return 'Sitemap line missing';
+      if (/^Disallow:\s*\/\s*$/m.test(txt)) return 'robots.txt blocks the whole site';
+      return true;
+    },
+  },
+  {
+    name: 'sitemap',
+    run: () => {
+      const xml = readDist('sitemap.xml');
+      if (!xml) return 'dist/sitemap.xml missing';
+      return xml.includes(`<loc>${SITE}</loc>`) || 'home <loc> missing';
+    },
+  },
+  {
+    name: 'llms',
+    run: () => {
+      const txt = readDist('llms.txt');
+      if (!txt) return 'dist/llms.txt missing';
+      if (!txt.startsWith('# Schmoller Agile Development')) return 'llms.txt must start with "# Schmoller Agile Development"';
+      return txt.includes('info@schmoller.nl') || 'contact email missing';
+    },
+  },
 ];
 
 let failed = 0;

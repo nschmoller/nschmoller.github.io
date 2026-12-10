@@ -1,0 +1,34 @@
+# Schmoller Agile Development
+
+> Niek Schmoller bouwt maatwerksoftware voor het mkb: webapplicaties, klantportalen, koppelingen en automatisering. Hij bouwt sinds 2007 webapplicaties. Klanten zien elk onderdeel voordat het gebouwd wordt en volgen de voortgang in Buildroom, zijn klantportaal.
+
+## Diensten
+
+- Webapplicaties en portalen: een klantportaal, een boekingssysteem of een eigen online dienst, die precies doet wat het bedrijf nodig heeft.
+- Koppelingen en automatisering: systemen die nu los van elkaar staan laten samenwerken, zodat overtypen en heen-en-weer mailen verdwijnt.
+- Bestaande software verbeteren: bestaande software uitzoeken, verder ontwikkelen of opknappen.
+
+## Werkwijze
+
+Elk project loopt via Buildroom (https://buildroom.schmoller.nl/). Elk onderdeel doorloopt vijf stappen:
+
+1. Samen een plan: de software wordt verdeeld in onderdelen die een voor een gebouwd worden.
+2. Eerst een voorstel: per onderdeel een kort voorstel in gewone taal, met ontwerpen van de schermen, dat de klant goedkeurt.
+3. Vragen in één keer: vragen en antwoorden blijven bij het onderdeel waar ze over gaan.
+4. Uitproberen: de klant probeert elk onderdeel uit in een testversie voordat het live gaat.
+5. Wekelijks overzicht: wat er gedaan is, wat er op de klant wacht en bij uurbasis de uren ten opzichte van het budget.
+
+## Over
+
+- Niek Schmoller bouwt sinds 2007 webapplicaties, onder meer voor ThiemeMeulenhoff en Takeaway.com.
+- Technieken: Ruby on Rails, PHP, React, Angular.
+- AI helpt sneller te bouwen; Niek controleert alles voordat de klant het ziet en staat garant voor de beveiliging.
+- De klant neemt de beslissingen; die worden vastgelegd bij de versie die de klant zag.
+
+## Contact
+
+- E-mail: info@schmoller.nl
+- Telefoon: 06 13 38 36 56
+- Website: https://schmoller.nl/
+- LinkedIn: https://www.linkedin.com/in/niekschmoller/
+- Algemene Voorwaarden: https://schmoller.nl/algemene-voorwaarden-v1.0.pdf
