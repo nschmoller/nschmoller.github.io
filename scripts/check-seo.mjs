@@ -120,6 +120,21 @@ const checks = [
     },
   },
   {
+    name: 'region-visible',
+    run: () => {
+      const head = html.split('<h1')[0].split('<header class="masthead">')[1] ?? '';
+      if (!/class="loc-chip"[\s\S]*Enschede[\s\S]*Twente/.test(head)) return 'no Enschede · Twente label above the h1';
+      if (!/masthead-sub">[^<]*Enschede en Twente/.test(html)) return 'masthead subline lacks "Enschede en Twente"';
+      if (!/Waarom bij mij[\s\S]{0,400}uit Enschede[^<]*Twente/.test(html)) return 'no Enschede/Twente line under "Waarom bij mij"';
+      const t = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+      return (/Enschede/.test(t) && /Twente/.test(t)) || 'title lacks Enschede and Twente';
+    },
+  },
+  {
+    name: 'llms-region',
+    run: () => /Enschede/.test(readDist('llms.txt') ?? '') && /Twente/.test(readDist('llms.txt') ?? '') || 'llms.txt lacks Enschede/Twente',
+  },
+  {
     name: 'jsonld-parses',
     run: () => {
       const blocks = jsonLdBlocks();
@@ -144,7 +159,10 @@ const checks = [
       if (b.url !== SITE) return `url is ${b.url}`;
       if (b.telephone !== '+31613383656') return `telephone is ${b.telephone}`;
       if (b.email !== 'info@schmoller.nl') return `email is ${b.email}`;
-      if (b.areaServed?.name !== 'Nederland') return 'areaServed not Nederland';
+      const areas = [b.areaServed].flat().map((a) => a?.name);
+      const missingAreas = ['Enschede', 'Twente', 'Nederland'].filter((n) => !areas.includes(n));
+      if (missingAreas.length) return `areaServed lacks ${missingAreas.join(', ')}`;
+      if (b.address?.addressLocality !== 'Enschede') return 'address.addressLocality not Enschede';
       if (b.founder?.['@id'] !== `${SITE}#niek`) return 'founder not #niek';
       const offered = (b.hasOfferCatalog?.itemListElement ?? []).map((o) => o.itemOffered?.name);
       const missing = serviceTitles().filter((t) => !offered.includes(t));

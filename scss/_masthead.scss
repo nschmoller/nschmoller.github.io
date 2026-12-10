@@ -63,6 +63,23 @@ body.nav-scrolled .masthead-logo {
   pointer-events: none;
 }
 
+// Region label above the heading
+.loc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  @include heading-font;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: $accent-bright;
+  background: rgba($primary, 0.1);
+  border: 1px solid rgba($primary, 0.35);
+  border-radius: 999px;
+  padding: 6px 14px;
+  margin-bottom: 18px;
+}
+
 .masthead-name {
   font-size: clamp(32px, 4vw, 52px);
   font-weight: 700;
