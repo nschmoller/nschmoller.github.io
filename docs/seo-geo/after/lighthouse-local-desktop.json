@@ -1,0 +1,12 @@
+{
+  "url": "http://localhost:4317/",
+  "fetchTime": "2026-12-10T10:55:30.047Z",
+  "device": "desktop",
+  "scores": {
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "agentic-browsing": 100
+  },
+  "failed": []
+}

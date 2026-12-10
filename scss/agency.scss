@@ -1,15 +1,16 @@
 // Core variables and mixins
 @use "variables" as *;
 @use "mixins" as *;
-// Global CSS
+// Fonts, reset and global CSS
+@use "fonts";
+@use "base";
 @use "global";
 // Components
 @use "navbar";
 @use "masthead";
 @use "services";
-@use "portfolio";
 @use "timeline";
-@use "team";
+@use "faq";
 @use "contact";
 @use "mkb";
 @use "footer";

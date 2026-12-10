@@ -1,23 +1,29 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", function() {
+  // Keep the footer copyright year current
+  var yearEl = document.querySelector("[data-year]");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
   var mainNav = document.body.querySelector("#mainNav");
 
-  var navbarCollapse = function() {
+  var updateNavShrink = function() {
     if (!mainNav) {
       return;
     }
     if (window.scrollY > 100) {
-      mainNav.classList.add("navbar-shrink");
+      mainNav.classList.add("site-nav--shrink");
       document.body.classList.add("nav-scrolled");
     } else {
-      mainNav.classList.remove("navbar-shrink");
+      mainNav.classList.remove("site-nav--shrink");
       document.body.classList.remove("nav-scrolled");
     }
   };
 
-  navbarCollapse();
-  document.addEventListener("scroll", navbarCollapse);
+  updateNavShrink();
+  document.addEventListener("scroll", updateNavShrink);
 
   var scrollTriggers = Array.prototype.slice.call(
     document.querySelectorAll('a.js-scroll-trigger[href^="#"]:not([href="#"])')
@@ -39,7 +45,7 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 
   var navLinks = Array.prototype.slice.call(
-    document.querySelectorAll("#navbarResponsive .nav-link.js-scroll-trigger")
+    document.querySelectorAll("#navbarResponsive .site-nav__link.js-scroll-trigger")
   );
 
   var sectionIds = navLinks
@@ -99,44 +105,40 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   }
 
-  var navbarToggler = document.body.querySelector(".navbar-toggler");
-  var navbarResponsive = document.body.querySelector("#navbarResponsive");
-  var responsiveNavItems = Array.prototype.slice.call(
-    document.querySelectorAll("#navbarResponsive .js-scroll-trigger")
-  );
+  // Mobile menu: the button folds the links open and shut (see .site-nav__menu in _navbar.scss).
+  var menuToggle = document.body.querySelector(".site-nav__toggle");
+  var menu = document.body.querySelector("#navbarResponsive");
 
-  var collapse = navbarResponsive && window.bootstrap
-    ? new bootstrap.Collapse(navbarResponsive, { toggle: false })
-    : null;
+  var setMenuOpen = function(open) {
+    if (!menuToggle || !menu) {
+      return;
+    }
+    menu.classList.toggle("is-open", open);
+    menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  };
 
-  responsiveNavItems.forEach(function(item) {
-    item.addEventListener("click", function() {
-      if (!navbarToggler || !collapse) {
-        return;
-      }
-      if (window.getComputedStyle(navbarToggler).display !== "none") {
-        collapse.hide();
+  if (menuToggle && menu) {
+    menuToggle.addEventListener("click", function() {
+      setMenuOpen(!menu.classList.contains("is-open"));
+    });
+    menu.querySelectorAll("a").forEach(function(link) {
+      link.addEventListener("click", function() {
+        setMenuOpen(false);
+      });
+    });
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape" && menu.classList.contains("is-open")) {
+        setMenuOpen(false);
+        menuToggle.focus();
       }
     });
-  });
-
-  var modals = Array.prototype.slice.call(
-    document.querySelectorAll(".portfolio-modal")
-  );
-  modals.forEach(function(modal) {
-    modal.addEventListener("show.bs.modal", function() {
-      var navbar = document.querySelector(".navbar");
-      if (navbar) {
-        navbar.classList.add("d-none");
+    // From 992px the links are always visible; don't come back to an open menu.
+    window.matchMedia("(min-width: 992px)").addEventListener("change", function(event) {
+      if (event.matches) {
+        setMenuOpen(false);
       }
     });
-    modal.addEventListener("hidden.bs.modal", function() {
-      var navbar = document.querySelector(".navbar");
-      if (navbar) {
-        navbar.classList.remove("d-none");
-      }
-    });
-  });
+  }
 
   window.addEventListener("load", function() {
     if (sections.length) {

@@ -9,17 +9,17 @@
 
 // Font Mixins
 @mixin serif-font {
-  font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: 'Montserrat', 'Montserrat Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-style: italic;
 }
 @mixin script-font {
-  font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: 'Montserrat', 'Montserrat Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-weight: 600;
   letter-spacing: 0.05em;
 }
 @mixin body-font {
-  font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: 'Inter', 'Inter Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 @mixin heading-font {
-  font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: 'Montserrat', 'Montserrat Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }

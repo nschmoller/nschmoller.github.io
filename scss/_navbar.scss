@@ -51,6 +51,19 @@
   text-decoration: none;
 }
 
+// Short text on phones, the full sentence from 768px
+.availability-topbar__long {
+  display: none;
+}
+@media (min-width: 768px) {
+  .availability-topbar__long {
+    display: inline;
+  }
+  .availability-topbar__short {
+    display: none;
+  }
+}
+
 @media(max-width: 479px) {
   .availability-topbar__cta {
     display: none;
@@ -61,91 +74,198 @@ body {
   padding-top: 50px;
 }
 
-#mainNav {
+// Site navigation: fixed under the topbar. Below 992px the links fold into a menu.
+.site-nav {
+  position: fixed;
   top: 50px;
+  right: 0;
+  left: 0;
+  z-index: 1030;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0;
   background-color: $navy-dark;
-  .navbar-toggler {
-    font-size: 12px;
-    right: 0;
-    padding: 13px;
-    text-transform: uppercase;
-    color: white;
-    border: 0;
-    background-color: $primary;
-    @include heading-font;
-  }
-  .navbar-brand {
-    color: $primary;
-    display: flex;
-    align-items: center;
-    @include script-font;
-    &.active,
-    &:active,
-    &:focus,
-    &:hover {
-      color: color.adjust($primary, $lightness: -10%);
-    }
-  }
-  .navbar-logo {
-    height: 52px;
-    width: auto;
-    opacity: 0;
-    transform: translateY(6px) scale(0.9);
-    transition: opacity 0.35s ease, transform 0.35s ease;
-  }
-  &.navbar-shrink .navbar-logo {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  .navbar-nav {
-    .nav-item {
-      .nav-link {
-        font-size: 90%;
-        font-weight: 400;
-        padding: 0.75em 0;
-        letter-spacing: 1px;
-        color: white;
-        @include heading-font;
-        &.active,
-        &:hover {
-          color: $primary;
-        }
-      }
-    }
+}
+
+.site-nav__inner {
+  display: flex;
+  flex-wrap: inherit;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-nav__brand {
+  display: flex;
+  align-items: center;
+  padding-top: 0.3125rem;
+  padding-bottom: 0.3125rem;
+  margin-right: 1rem;
+  font-size: 1.25rem;
+  color: $primary;
+  text-decoration: none;
+  white-space: nowrap;
+  @include script-font;
+  &:active,
+  &:focus,
+  &:hover {
+    color: color.adjust($primary, $lightness: -10%);
   }
 }
-@media(min-width:992px) {
-  #mainNav {
+
+.site-nav__logo {
+  height: 52px;
+  width: auto;
+  opacity: 0;
+  transform: translateY(6px) scale(0.9);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.site-nav--shrink .site-nav__logo {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.site-nav__toggle {
+  padding: 13px;
+  font-size: 12px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: $white;
+  background-color: $primary;
+  border: 0;
+  border-radius: 0.375rem;
+  transition: box-shadow 0.15s ease-in-out;
+  @include heading-font;
+  &:focus {
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem;
+  }
+}
+
+// Three-line menu icon
+.site-nav__toggle-icon {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  vertical-align: middle;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100%;
+}
+
+// Folding menu: a grid row that grows from 0 to its content height.
+// Without JS (no .js on <html>) the links simply stay open.
+.site-nav__menu {
+  flex-grow: 1;
+  flex-basis: 100%;
+  align-items: center;
+}
+
+.js .site-nav__menu {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.35s ease, visibility 0s linear 0.35s;
+  &.is-open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows 0.35s ease, visibility 0s linear 0s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .site-nav__menu,
+  .js .site-nav__menu.is-open {
+    transition: none;
+  }
+}
+
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-left: 0;
+  margin-bottom: 0;
+  list-style: none;
+  text-transform: uppercase;
+  overflow: hidden;
+}
+
+.site-nav__link {
+  display: block;
+  padding: 0.75em 0;
+  font-size: 90%;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-decoration: none;
+  color: $white;
+  transition: color 0.15s ease-in-out;
+  @include heading-font;
+  &.active,
+  &:hover {
+    color: $primary;
+  }
+}
+
+// Without JS the menu stays open, so the button has nothing to do. The bar never
+// shrinks then, so it keeps its dark background; on phones it sits in the page flow
+// so the open links don't cover the content.
+html:not(.js) {
+  .site-nav__toggle {
+    display: none;
+  }
+  .site-nav {
+    background-color: $navy-dark;
+  }
+}
+@media (max-width: 991.98px) {
+  html:not(.js) .site-nav {
+    position: relative;
+    top: 0;
+  }
+}
+
+@media (min-width: 992px) {
+  .site-nav {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
     padding-top: 25px;
     padding-bottom: 25px;
-    -webkit-transition: padding-top 0.3s, padding-bottom 0.3s;
-    -moz-transition: padding-top 0.3s, padding-bottom 0.3s;
     transition: padding-top 0.3s, padding-bottom 0.3s;
     border: none;
     background-color: transparent;
-    .navbar-brand {
-      font-size: 1.75em;
-      -webkit-transition: all 0.3s;
-      -moz-transition: all 0.3s;
-      transition: all 0.3s;
-    }
-    .navbar-nav {
-      .nav-item {
-        .nav-link {
-          padding: 1.1em 1em !important;
-        }
-      }
-    }
-    &.navbar-shrink {
-      padding-top: 0;
-      padding-bottom: 0;
-      background-color: $navy-dark;
-      .navbar-brand {
-        font-size: 1.25em;
-        padding: 8px 0;
-        display: flex;
-        align-items: center;
-      }
+  }
+  .site-nav__brand {
+    font-size: 1.75em;
+    transition: all 0.3s;
+  }
+  .site-nav__toggle {
+    display: none;
+  }
+  .site-nav__menu,
+  .js .site-nav__menu {
+    display: flex;
+    flex-basis: auto;
+    visibility: visible;
+    transition: none;
+  }
+  .site-nav__list {
+    flex-direction: row;
+    margin-left: auto;
+    overflow: visible;
+  }
+  .site-nav__link {
+    padding: 1.1em 1em;
+  }
+  .site-nav--shrink {
+    padding-top: 0;
+    padding-bottom: 0;
+    background-color: $navy-dark;
+    .site-nav__brand {
+      font-size: 1.25em;
+      padding: 8px 0;
     }
   }
 }

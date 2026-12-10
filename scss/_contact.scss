@@ -4,54 +4,76 @@
 // Styling for the contact section
 section#contact {
   background-color: $navy-dark;
-  background-image: url('../img/map-image.png');
+  background-image: url('../img/map-image.webp');
   background-repeat: no-repeat;
   background-position: center;
   .section-heading {
     color: $white;
   }
-  .section-subheading,
-  .section-subheading.text-muted {
-    color: $white;
-    opacity: 0.9;
+}
+
+.contact-head {
+  text-align: center;
+}
+
+// Two columns from 768px: name, email, company and phone left, the message right
+.contact-form__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 768px) {
+  .contact-form__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
   }
-  .form-group {
-    margin-bottom: 25px;
-    input,
-    textarea {
-      padding: 20px;
-    }
-    input.form-control {
-      height: auto;
-    }
-    textarea.form-control {
-      height: 248px;
-    }
+  .contact-form__actions {
+    grid-column: 1 / -1;
   }
-  .form-control:focus {
+}
+
+.contact-form__actions {
+  text-align: center;
+}
+
+.field {
+  margin-bottom: 25px;
+}
+
+.field__input {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 20px;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: $gray-900;
+  appearance: none;
+  background-color: $white;
+  background-clip: padding-box;
+  border: 1px solid $gray-300;
+  border-radius: 0.375rem;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  &:focus {
+    color: $gray-900;
+    background-color: $white;
     border-color: $primary;
+    outline: 0;
     box-shadow: none;
   }
-  ::-webkit-input-placeholder {
+  &::placeholder {
     font-weight: 700;
     color: $gray-400;
+    opacity: 1;
     @include heading-font;
   }
-  :-moz-placeholder {
-    font-weight: 700;
-    color: $gray-400;
-    /* Firefox 18- */
-    @include heading-font;
+}
+@media (prefers-reduced-motion: reduce) {
+  .field__input {
+    transition: none;
   }
-  ::-moz-placeholder {
-    font-weight: 700;
-    color: $gray-400;
-    /* Firefox 19+ */
-    @include heading-font;
-  }
-  :-ms-input-placeholder {
-    font-weight: 700;
-    color: $gray-400;
-    @include heading-font;
-  }
+}
+
+textarea.field__input {
+  height: 248px;
 }

@@ -1,0 +1,294 @@
+// SEO/GEO checks against the built site in dist/. Run after `vite build`.
+// Usage: npm run check:seo
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const SITE = 'https://schmoller.nl/';
+const dist = join(import.meta.dirname, '..', 'dist');
+const html = readFileSync(join(dist, 'index.html'), 'utf8');
+const ctx = { html, dist };
+
+const meta = (attr, name) => {
+  const re = new RegExp(`<meta[^>]*${attr}="${name}"[^>]*>`, 'i');
+  const tag = html.match(re)?.[0];
+  return tag?.match(/content="([^"]*)"/i)?.[1];
+};
+const distFile = (rel) => join(dist, rel);
+const readDist = (rel) => (existsSync(distFile(rel)) ? readFileSync(distFile(rel), 'utf8') : null);
+
+const checks = [
+  {
+    name: 'og-image-served',
+    run: () => {
+      const url = meta('property', 'og:image');
+      if (url !== `${SITE}og-image.jpg`) return `og:image is ${url}`;
+      return existsSync(distFile('og-image.jpg')) || 'dist/og-image.jpg missing';
+    },
+  },
+  {
+    name: 'og-image-size',
+    run: () =>
+      (meta('property', 'og:image:width') === '1200' && meta('property', 'og:image:height') === '630') ||
+      'og:image:width/height not 1200x630',
+  },
+  { name: 'og-site-name', run: () => !!meta('property', 'og:site_name') || 'og:site_name missing' },
+  {
+    name: 'twitter-card',
+    run: () => meta('name', 'twitter:card') === 'summary_large_image' || 'twitter:card not summary_large_image',
+  },
+  {
+    name: 'canonical',
+    run: () => html.includes(`<link rel="canonical" href="${SITE}">`) || 'canonical missing',
+  },
+  {
+    name: 'robots',
+    run: () => {
+      const txt = readDist('robots.txt');
+      if (!txt) return 'dist/robots.txt missing';
+      if (!txt.includes(`Sitemap: ${SITE}sitemap.xml`)) return 'Sitemap line missing';
+      if (/^Disallow:\s*\/\s*$/m.test(txt)) return 'robots.txt blocks the whole site';
+      return true;
+    },
+  },
+  {
+    name: 'sitemap',
+    run: () => {
+      const xml = readDist('sitemap.xml');
+      if (!xml) return 'dist/sitemap.xml missing';
+      return xml.includes(`<loc>${SITE}</loc>`) || 'home <loc> missing';
+    },
+  },
+  {
+    name: 'llms',
+    run: () => {
+      const txt = readDist('llms.txt');
+      if (!txt) return 'dist/llms.txt missing';
+      if (!txt.startsWith('# Schmoller Agile Development')) return 'llms.txt must start with "# Schmoller Agile Development"';
+      if (!txt.includes('info@schmoller.nl')) return 'contact email missing';
+      // Lighthouse llms-txt audit requires Markdown links
+      return /\[[^\]]+\]\(https?:\/\/[^)]+\)/.test(txt) || 'no Markdown links';
+    },
+  },
+  {
+    name: 'title',
+    run: () => {
+      const t = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+      if (t.length > 60) return `title is ${t.length} chars (max 60)`;
+      return (/maatwerksoftware/i.test(t) && /mkb/i.test(t)) || 'title lacks "maatwerksoftware" + "mkb"';
+    },
+  },
+  {
+    name: 'meta-description',
+    run: () => {
+      const d = meta('name', 'description') ?? '';
+      if (d.length > 160) return `description is ${d.length} chars (max 160)`;
+      if (!/maatwerksoftware/i.test(d)) return 'description lacks "maatwerksoftware"';
+      return /laten maken/i.test(d) || 'description lacks "laten maken"';
+    },
+  },
+  {
+    name: 'main-landmark',
+    run: () => (html.match(/<main[\s>]/g) ?? []).length === 1 || 'expected exactly one <main>',
+  },
+  {
+    name: 'no-icon-font',
+    run: () => {
+      const assets = readdirSync(join(dist, 'assets'));
+      const fonts = assets.filter((f) => /^fa-.*\.woff2$/.test(f));
+      if (fonts.length) return `icon fonts still shipped: ${fonts.join(', ')}`;
+      if (/<i class="fa-/.test(html)) return '<i class="fa-…"> icons still in HTML';
+      return true;
+    },
+  },
+  {
+    name: 'images-webp',
+    run: () => {
+      const missing = ['header', 'edition'].filter(
+        (n) => !new RegExp(`<source[^>]*srcset="/assets/${n}-[^"]+\\.webp"[^>]*type="image/webp"`).test(html),
+      );
+      return missing.length === 0 || `no WebP <source> for: ${missing.join(', ')}`;
+    },
+  },
+  {
+    name: 'contact-background',
+    run: () => {
+      // image-set(type()) loses its plain url() fallback after minification; use one plain WebP url.
+      const rule = builtCss().match(/#contact\{[^}]*\}/)?.[0] ?? '';
+      if (/image-set/.test(rule)) return 'contact background uses image-set (no fallback after minify)';
+      return /background-image:url\([^)]*map-image-[^)]*\.webp\)/.test(rule) || 'contact background is not a plain WebP url()';
+    },
+  },
+  {
+    name: 'region-visible',
+    run: () => {
+      const head = html.split('<h1')[0].split('<header class="masthead">')[1] ?? '';
+      if (!/class="loc-chip"[\s\S]*Enschede[\s\S]*Twente/.test(head)) return 'no Enschede · Twente label above the h1';
+      if (/masthead-sub">[^<]*(Enschede|Twente)/.test(html)) return 'masthead subline should not repeat the region (label above h1 is enough)';
+      if (!/Waarom bij mij[\s\S]{0,400}in Enschede[^<]*Twent/.test(html)) return 'no Enschede/Twente line under "Waarom bij mij"';
+      const t = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+      return (/Enschede/.test(t) && /Twente/.test(t)) || 'title lacks Enschede and Twente';
+    },
+  },
+  {
+    name: 'llms-region',
+    run: () => /Enschede/.test(readDist('llms.txt') ?? '') && /Twente/.test(readDist('llms.txt') ?? '') || 'llms.txt lacks Enschede/Twente',
+  },
+  {
+    name: 'faq',
+    run: () => {
+      const sec = html.split('id="faq"')[1]?.split('</section>')[0];
+      if (!sec) return 'no <section id="faq">';
+      const qs = [...sec.matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+      if (qs.length !== 6) return `expected 6 FAQ questions, found ${qs.length}`;
+      if (qs.some((q) => /eigenaar/i.test(q))) return 'ownership question must stay out';
+      const faq = graph().find((n) => n['@type'] === 'FAQPage');
+      if (!faq) return 'no FAQPage in JSON-LD';
+      const ldQs = faq.mainEntity.map((q) => q.name);
+      const diff = qs.filter((q) => !ldQs.includes(q));
+      if (diff.length || ldQs.length !== qs.length) return `FAQPage questions differ from visible ones: ${diff.join(' | ')}`;
+      if (!qs.includes('Werk je ook buiten Twente?')) return 'regional FAQ question must invite all of NL';
+      if (!/heel Nederland/.test(sec) || !/graag persoonlijk langs/.test(sec)) return 'regional answer must say heel Nederland + persoonlijk langs';
+      if (!/€ 95 per uur/.test(sec) || !/€ 120 per uur/.test(sec)) return 'rates missing from FAQ';
+      return html.indexOf('id="faq"') < html.indexOf('id="contact"') || 'FAQ must come before contact';
+    },
+  },
+  {
+    name: 'message-optional',
+    run: () => {
+      const ta = html.match(/<textarea[^>]*id="message"[^>]*>/)?.[0];
+      if (!ta) return 'no #message textarea';
+      if (/\srequired/.test(ta)) return '#message is still required';
+      return !/placeholder="[^"]*\*"/.test(ta) || 'placeholder still marks it required (*)';
+    },
+  },
+  {
+    name: 'footer',
+    run: () => {
+      const f = html.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0];
+      if (!f) return 'no <footer class="site-footer">';
+      const missing = ['#aanbod', '#werkwijze', '#ervaring', '#faq', '#contact', 'mailto:info@schmoller.nl', 'tel:0613383656',
+        'https://buildroom.schmoller.nl/', '/algemene-voorwaarden-v1.0.pdf', 'https://www.linkedin.com/in/niekschmoller/', '#page-top']
+        .filter((h) => !f.includes(`href="${h}"`));
+      if (missing.length) return `footer links missing: ${missing.join(', ')}`;
+      if (!/Enschede/.test(f) || !/heel Nederland/.test(f)) return 'footer blurb must name Enschede and heel Nederland';
+      if (!/KvK 72723696/.test(f)) return 'KvK number missing from footer';
+      return /© <span data-year>\d{4}<\/span> Schmoller Agile Development/.test(f) || 'footer copyright line missing';
+    },
+  },
+  {
+    name: 'jsonld-parses',
+    run: () => {
+      const blocks = jsonLdBlocks();
+      if (!blocks.length) return 'no ld+json block';
+      blocks.forEach((b) => JSON.parse(b));
+      return true;
+    },
+  },
+  {
+    name: 'jsonld-types',
+    run: () => {
+      const types = graph().map((n) => n['@type']);
+      const missing = ['ProfessionalService', 'Person', 'WebSite'].filter((t) => !types.includes(t));
+      return missing.length === 0 || `missing types: ${missing.join(', ')}`;
+    },
+  },
+  {
+    name: 'jsonld-business',
+    run: () => {
+      const b = graph().find((n) => n['@type'] === 'ProfessionalService');
+      if (!b) return 'no ProfessionalService';
+      if (b.url !== SITE) return `url is ${b.url}`;
+      if (b.telephone !== '+31613383656') return `telephone is ${b.telephone}`;
+      if (b.email !== 'info@schmoller.nl') return `email is ${b.email}`;
+      const areas = [b.areaServed].flat().map((a) => a?.name);
+      const missingAreas = ['Enschede', 'Twente', 'Nederland'].filter((n) => !areas.includes(n));
+      if (missingAreas.length) return `areaServed lacks ${missingAreas.join(', ')}`;
+      if (b.address?.addressLocality !== 'Enschede') return 'address.addressLocality not Enschede';
+      if (b.identifier?.value !== '72723696') return 'KvK identifier missing from JSON-LD';
+      if (b.founder?.['@id'] !== `${SITE}#niek`) return 'founder not #niek';
+      const offered = (b.hasOfferCatalog?.itemListElement ?? []).map((o) => o.itemOffered?.name);
+      const missing = serviceTitles().filter((t) => !offered.includes(t));
+      return missing.length === 0 || `services missing from offer catalog: ${missing.join(', ')}`;
+    },
+  },
+  {
+    name: 'no-bootstrap',
+    run: () => {
+      const pkg = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'package.json'), 'utf8'));
+      const deps = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
+      if (deps.some((d) => /bootstrap/i.test(d))) return 'bootstrap still in package.json';
+      const files = ['index.html', ...readdirSync(join(dist, 'assets')).filter((f) => /\.(css|js)$/.test(f)).map((f) => `assets/${f}`)];
+      const hit = files.filter((f) => /bootstrap/i.test(readDist(f)));
+      return hit.length === 0 || `"bootstrap" found in ${hit.join(', ')}`;
+    },
+  },
+  {
+    name: 'no-external-hosts',
+    run: () => {
+      // Resources the page loads (not links the visitor follows, canonical, meta or JSON-LD).
+      const tags = html.match(/<(link|script|img|source|iframe)\b[^>]*>/gi) ?? [];
+      const external = tags
+        .filter((t) => !/rel="canonical"/.test(t))
+        .filter((t) => /\s(src|href|srcset)="(https?:)?\/\//i.test(t));
+      if (external.length) return `external resources: ${external.map((t) => t.slice(0, 80)).join(' | ')}`;
+      const cssExternal = builtCss().match(/(@import|url\()\s*["']?(https?:)?\/\/[^)"';]*/gi);
+      return !cssExternal || `external url in CSS: ${cssExternal.join(', ')}`;
+    },
+  },
+  {
+    name: 'css-inlined',
+    run: () => {
+      if (/<link[^>]*rel="stylesheet"/i.test(html)) return '<link rel="stylesheet"> still in index.html';
+      const head = html.split('</head>')[0];
+      return /<style[\s>]/.test(head) || 'no <style> in <head>';
+    },
+  },
+  {
+    name: 'fonts-self-hosted',
+    run: () => {
+      const fontsDir = join(dist, 'fonts');
+      const fonts = existsSync(fontsDir) ? readdirSync(fontsDir) : [];
+      const missing = ['montserrat', 'inter'].filter((n) => !fonts.some((f) => f.startsWith(`${n}-`) && f.endsWith('.woff2')));
+      if (missing.length) return `dist/fonts lacks woff2 for: ${missing.join(', ')}`;
+      const preload = (html.match(/<link[^>]*rel="preload"[^>]*>/gi) ?? []).find((t) => /href="\/fonts\/montserrat-[^"]+\.woff2"/.test(t));
+      if (!preload) return 'no preload for the Montserrat woff2';
+      return (/as="font"/.test(preload) && /type="font\/woff2"/.test(preload) && /\scrossorigin/.test(preload)) || 'font preload lacks as="font", type="font/woff2" or crossorigin';
+    },
+  },
+];
+
+// All CSS the built page uses: stylesheet assets plus inline <style> blocks.
+function builtCss() {
+  const assets = readdirSync(join(dist, 'assets')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(dist, 'assets', f), 'utf8'));
+  const inline = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
+  return [...assets, ...inline].join('');
+}
+
+function jsonLdBlocks() {
+  return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+}
+function graph() {
+  return jsonLdBlocks().flatMap((b) => JSON.parse(b)['@graph'] ?? []);
+}
+// The three service h3s in the "Wat ik voor je bouw" (#aanbod) section.
+function serviceTitles() {
+  const aanbod = html.split('id="aanbod"')[1].split('</section>')[0];
+  return [...aanbod.matchAll(/<h3 class="service-title">([^<]+)<\/h3>/g)].map((m) => m[1]);
+}
+
+let failed = 0;
+for (const c of checks) {
+  let res;
+  try {
+    res = c.run(ctx);
+  } catch (e) {
+    res = e.message;
+  }
+  if (res === true) console.log(`PASS ${c.name}`);
+  else {
+    failed++;
+    console.log(`FAIL ${c.name}: ${res}`);
+  }
+}
+console.log(`${checks.length - failed}/${checks.length} passed`);
+process.exit(failed ? 1 : 0);
