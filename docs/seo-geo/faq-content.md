@@ -1,4 +1,4 @@
-# FAQ-teksten schmoller.nl (live op de site sinds 2026-12-10)
+# FAQ-teksten schmoller.nl (op de site in branch 001-seo-geo-analysis, nog niet live)
 
 Feiten van Niek (10-12-2026): uurtarief € 120 (klein/advies) en € 95 (groter), ex btw; eerste onderdeel na ~2 weken;
 onderhoud per uur of vaste prijs per maand; persoonlijk langs of koffie op kantoor; eigendom bij de klant (zie vraag 5).
