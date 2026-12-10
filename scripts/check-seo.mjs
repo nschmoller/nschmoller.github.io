@@ -113,8 +113,7 @@ const checks = [
     name: 'contact-background',
     run: () => {
       // image-set(type()) loses its plain url() fallback after minification; use one plain WebP url.
-      const css = readdirSync(join(dist, 'assets')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(dist, 'assets', f), 'utf8')).join('');
-      const rule = css.match(/#contact\{[^}]*\}/)?.[0] ?? '';
+      const rule = builtCss().match(/#contact\{[^}]*\}/)?.[0] ?? '';
       if (/image-set/.test(rule)) return 'contact background uses image-set (no fallback after minify)';
       return /background-image:url\([^)]*map-image-[^)]*\.webp\)/.test(rule) || 'contact background is not a plain WebP url()';
     },
@@ -169,7 +168,58 @@ const checks = [
       return missing.length === 0 || `services missing from offer catalog: ${missing.join(', ')}`;
     },
   },
+  {
+    name: 'no-bootstrap',
+    run: () => {
+      const pkg = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'package.json'), 'utf8'));
+      const deps = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
+      if (deps.some((d) => /bootstrap/i.test(d))) return 'bootstrap still in package.json';
+      const files = ['index.html', ...readdirSync(join(dist, 'assets')).filter((f) => /\.(css|js)$/.test(f)).map((f) => `assets/${f}`)];
+      const hit = files.filter((f) => /bootstrap/i.test(readDist(f)));
+      return hit.length === 0 || `"bootstrap" found in ${hit.join(', ')}`;
+    },
+  },
+  {
+    name: 'no-external-hosts',
+    run: () => {
+      // Resources the page loads (not links the visitor follows, canonical, meta or JSON-LD).
+      const tags = html.match(/<(link|script|img|source|iframe)\b[^>]*>/gi) ?? [];
+      const external = tags
+        .filter((t) => !/rel="canonical"/.test(t))
+        .filter((t) => /\s(src|href|srcset)="(https?:)?\/\//i.test(t));
+      if (external.length) return `external resources: ${external.map((t) => t.slice(0, 80)).join(' | ')}`;
+      const cssExternal = builtCss().match(/(@import|url\()\s*["']?(https?:)?\/\/[^)"';]*/gi);
+      return !cssExternal || `external url in CSS: ${cssExternal.join(', ')}`;
+    },
+  },
+  {
+    name: 'css-inlined',
+    run: () => {
+      if (/<link[^>]*rel="stylesheet"/i.test(html)) return '<link rel="stylesheet"> still in index.html';
+      const head = html.split('</head>')[0];
+      return /<style[\s>]/.test(head) || 'no <style> in <head>';
+    },
+  },
+  {
+    name: 'fonts-self-hosted',
+    run: () => {
+      const fontsDir = join(dist, 'fonts');
+      const fonts = existsSync(fontsDir) ? readdirSync(fontsDir) : [];
+      const missing = ['montserrat', 'inter'].filter((n) => !fonts.some((f) => f.startsWith(`${n}-`) && f.endsWith('.woff2')));
+      if (missing.length) return `dist/fonts lacks woff2 for: ${missing.join(', ')}`;
+      const preload = (html.match(/<link[^>]*rel="preload"[^>]*>/gi) ?? []).find((t) => /href="\/fonts\/montserrat-[^"]+\.woff2"/.test(t));
+      if (!preload) return 'no preload for the Montserrat woff2';
+      return (/as="font"/.test(preload) && /type="font\/woff2"/.test(preload) && /\scrossorigin/.test(preload)) || 'font preload lacks as="font", type="font/woff2" or crossorigin';
+    },
+  },
 ];
+
+// All CSS the built page uses: stylesheet assets plus inline <style> blocks.
+function builtCss() {
+  const assets = readdirSync(join(dist, 'assets')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(dist, 'assets', f), 'utf8'));
+  const inline = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
+  return [...assets, ...inline].join('');
+}
 
 function jsonLdBlocks() {
   return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
