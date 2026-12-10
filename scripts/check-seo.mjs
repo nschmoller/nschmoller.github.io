@@ -23,7 +23,7 @@ const readPage = (rel) => {
 };
 // Contents of the inline <style> blocks of a built page.
 const pageCss = (page) => [...page.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('');
-const BUILDROOM_PAGES = ['buildroom/index.html'];
+const BUILDROOM_PAGES = ['buildroom/index.html', 'en/buildroom/index.html'];
 const BUILDROOM_URLS = { nl: `${SITE}buildroom/`, en: `${SITE}en/buildroom/` };
 
 const checks = [
@@ -304,6 +304,42 @@ const checks = [
     title: 'Buildroom: controle over je maatwerksoftware · Schmoller Agile Development',
     ogLocale: 'nl_NL',
   }),
+  ...pageChecks({
+    file: 'en/buildroom/index.html',
+    lang: 'en',
+    url: BUILDROOM_URLS.en,
+    title: 'Buildroom: control over your custom software · Schmoller Agile Development',
+    ogLocale: 'en_GB',
+  }),
+  {
+    name: 'en-contact-target',
+    run: () => {
+      const page = readPage('en/buildroom/index.html');
+      if (page.includes('href="/#contact"')) return 'English page still links to the Dutch form /#contact';
+      const target = 'https://buildroom.schmoller.nl/contact?lang=en&amp;topic=project';
+      const ctas = [...page.matchAll(/<a[^>]*href="([^"]*)"[^>]*>(?:(?!<\/a>)[\s\S])*?(Get in touch|Contact)\s*<\/a>/g)];
+      if (ctas.length < 3) return `expected nav Contact + 2 "Get in touch" CTAs, found ${ctas.length}`;
+      const wrong = ctas.filter((m) => m[1] !== target).map((m) => m[1]);
+      return wrong.length === 0 || `contact links not to the English form: ${wrong.join(', ')}`;
+    },
+  },
+  {
+    name: 'en-screens',
+    run: () => {
+      const page = readPage('en/buildroom/index.html');
+      if (/harbour-(home|booking)-nl/.test(page)) return 'English page uses Dutch screenshots';
+      return (/harbour-home-en/.test(page) && /harbour-booking-en/.test(page)) || 'English screenshots missing';
+    },
+  },
+  {
+    name: 'en-no-dutch-nav',
+    run: () => {
+      const nav = readPage('en/buildroom/index.html').match(/<nav class="site-nav"[\s\S]*?<\/nav>/)?.[0] ?? '';
+      const dutch = ['Aanbod', 'Werkwijze', 'Ervaring', 'Inloggen', 'Menu openen'].filter((w) => nav.includes(w));
+      if (dutch.length) return `Dutch in English nav: ${dutch.join(', ')}`;
+      return />\s*Log in\s*</.test(nav) || 'no "Log in" in nav';
+    },
+  },
   { name: 'buildroom-built', run: () => !!readPage('buildroom/index.html') },
   {
     name: 'buildroom-css-inlined',
@@ -416,7 +452,7 @@ function pageChecks({ file, lang, url, title, ogLocale }) {
     }),
     c('footer', () => {
       const f = page().match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0] ?? '';
-      const missing = ['/buildroom/', 'https://buildroom.schmoller.nl/'].filter((h) => !f.includes(`href="${h}"`));
+      const missing = [url.slice(SITE.length - 1), 'https://buildroom.schmoller.nl/'].filter((h) => !f.includes(`href="${h}"`));
       return missing.length === 0 || `footer links missing: ${missing.join(', ')}`;
     }),
   ];

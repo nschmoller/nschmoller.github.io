@@ -192,6 +192,8 @@ live, or `/nl` and `/en` point at a 404.
 | D17 | NL meta description | Locale text (166 chars) / trimmed | "…je ziet elk onderdeel vóór de bouw en krijgt…" (153 chars) | Google cuts off around 160 chars; meaning unchanged, body copy untouched | No |
 | D18 | CSS entry file name | `scss/buildroom.scss` / `scss/buildroom-page.scss` | `buildroom-page.scss` | Sass resolved `@use "buildroom"` to the entry itself (module loop) | No |
 | D19 | Language switch look | Flags / text links | Plain "NL EN" text links after the Buildroom group, current one white and bold, other dimmed | Flags mean countries, not languages; smallest thing that fits the nav | No |
+| D20 | English nav/footer labels (D15) | — | Nav: Contact, Buildroom, NL/EN, Log in; toggle "Open menu". Footer: Navigation, Services/How I work/Experience/FAQ each with "(Dutch)" and `hreflang="nl"`, Contact, For clients, About Buildroom, Buildroom client portal, Terms and conditions (Dutch), Back to top; blurb "Custom software for small and medium-sized businesses. Based in Enschede, working across the Netherlands."; "Enschede, the Netherlands" | Tells English visitors which links go to Dutch content | No |
+| D21 | English footer "Contact" | `/#contact` (Dutch form) / Buildroom's English form | English form, same as nav and CTAs | One contact target per page; the plan's check forbids `/#contact` on the English page | No |
 
 ## Verification
 

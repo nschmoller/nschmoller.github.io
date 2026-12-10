@@ -38,6 +38,7 @@ export default defineConfig({
         main: resolve(import.meta.dirname, 'index.html'),
         av: resolve(import.meta.dirname, 'algemene-voorwaarden/index.html'),
         buildroom: resolve(import.meta.dirname, 'buildroom/index.html'),
+        en: resolve(import.meta.dirname, 'en/buildroom/index.html'),
       },
     },
   },
