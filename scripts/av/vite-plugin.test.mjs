@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { algemeneVoorwaarden, pdfPath } from './vite-plugin.mjs';
@@ -37,6 +37,22 @@ test('fails on unknown placeholder', () => {
 test('fails without pdf', () => {
   const p = algemeneVoorwaarden({ root, publicDir: mkdtempSync(join(tmpdir(), 'av-')) });
   assert.throws(() => p.buildStart.call({ addWatchFile() {} }), /npm run av:pdf/);
+});
+
+test('fails when text changed without new version', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'av-'));
+  const md = join(dir, 'av.md');
+  writeFileSync(md, readFileSync(join(root, 'content', 'algemene-voorwaarden.md'), 'utf8').replace('€ 25.000', '€ 50.000'));
+  const p = algemeneVoorwaarden({ root, source: md });
+  assert.throws(() => p.buildStart.call({ addWatchFile() {} }), /gewijzigd[\s\S]*npm run av:pdf/);
+});
+
+test('warns instead of failing in dev', () => {
+  const p = algemeneVoorwaarden({ root, publicDir: mkdtempSync(join(tmpdir(), 'av-')) });
+  p.configResolved({ command: 'serve' });
+  let warned = '';
+  assert.doesNotThrow(() => p.buildStart.call({ addWatchFile() {}, warn: (m) => { warned = m; } }));
+  assert.match(warned, /npm run av:pdf/);
 });
 
 test('passes with pdf', () => {

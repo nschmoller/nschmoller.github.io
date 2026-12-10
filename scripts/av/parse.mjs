@@ -10,14 +10,20 @@
 // Blank lines and --- are ignored. Any other line throws, so a typo fails the
 // build instead of rendering wrong.
 
+import { createHash } from 'node:crypto';
+
 const ARTICLE = /^### Artikel (\d+) - (.+)$/;
 const CLAUSE = /^(\d+)\.(\d+) (.+)$/;
 const ITEM = /^([a-z])\) (.+)$/;
 const VERSION = /^\*Versie:\s*(.+?)\s*\|\s*(.+?)\s*\*$/;
+// Inline Markdown (bold, links, backslash escapes from a Google Docs export, code) is not
+// supported: pandoc would render it in the PDF while the HTML would show it literally.
+const INLINE_MARKUP = /\*\*|\]\(|\\\S|`/;
 
 export function parseAv(markdown) {
   const doc = { title: null, subtitle: null, version: null, date: null, intro: [], articles: [] };
-  const lines = markdown.replace(/^﻿/, '').split('\n').map((l) => l.replace(/\s+$/, ''));
+  // Strip a BOM; non-breaking spaces (common in Google Docs after "1.1") count as normal spaces.
+  const lines = markdown.replace(/^\uFEFF/, '').split('\n').map((l) => l.replace(/\u00a0/g, ' ').replace(/\s+$/, ''));
   let article = null;
   let clause = null;
   let paragraph = null;
@@ -53,6 +59,8 @@ export function parseAv(markdown) {
       doc.date = m[2];
       return;
     }
+
+    if (INLINE_MARKUP.test(line)) fail(lineNo, `opmaak (**, [link](…), \\-escape of \`) wordt niet ondersteund: "${line}"`);
 
     const a = line.match(ARTICLE);
     if (a) {
@@ -99,6 +107,13 @@ export function parseAv(markdown) {
   if (!doc.version) throw new Error('algemene-voorwaarden.md: Versie-regel "*Versie: X | datum*" ontbreekt');
   if (doc.articles.length === 0) throw new Error('algemene-voorwaarden.md: geen artikelen gevonden');
   return doc;
+}
+
+// Fingerprint of the text (not the version or formatting): recorded per version by
+// `npm run av:pdf`, checked by the build so the HTML never shows text the PDF lacks.
+export function contentHash(doc) {
+  const { title, subtitle, date, intro, articles } = doc;
+  return createHash('sha256').update(JSON.stringify({ title, subtitle, date, intro, articles })).digest('hex');
 }
 
 export function escapeHtml(s) {

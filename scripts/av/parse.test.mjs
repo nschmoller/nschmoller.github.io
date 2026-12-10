@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseAv, renderArticles } from './parse.mjs';
+import { parseAv, renderArticles, contentHash } from './parse.mjs';
 
 const source = readFileSync(join(import.meta.dirname, '..', '..', 'content', 'algemene-voorwaarden.md'), 'utf8');
 
@@ -88,4 +88,24 @@ test('renders anchors and toc', () => {
   assert.match(html, /href="#artikel-4-2"/);
   assert.equal(html.match(/class="av-article"/g).length, 15);
   assert.match(html, /<ol class="av-items" type="a">/);
+});
+
+test('treats non-breaking spaces as spaces', () => {
+  const doc = parseAv(fixture('### Artikel 1 - A\n\n1.1 Een twee.'));
+  assert.equal(doc.articles[0].clauses[0].text, 'Een twee.');
+});
+
+for (const [name, text] of [['bold', '**vet**'], ['link', '[a](https://x.nl)'], ['escape', 'A \\& B']]) {
+  test(`rejects inline markdown: ${name}`, () => {
+    const md = fixture(`### Artikel 1 - A\n\n1.1 Tekst ${text}.`);
+    assert.throws(() => parseAv(md), /regel 14:.*opmaak/);
+  });
+}
+
+test('contentHash ignores formatting, not text or version-independent fields', () => {
+  const base = contentHash(parseAv(source));
+  assert.match(base, /^[0-9a-f]{64}$/);
+  assert.equal(contentHash(parseAv(source.replace(/\n/g, '  \r\n'))), base);
+  assert.notEqual(contentHash(parseAv(source.replace('€ 25.000', '€ 50.000'))), base);
+  assert.equal(contentHash(parseAv(source.replace('Versie: 1.0', 'Versie: 1.1'))), base);
 });
