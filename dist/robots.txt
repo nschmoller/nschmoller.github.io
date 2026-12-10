@@ -1,0 +1,5 @@
+# schmoller.nl — alle crawlers welkom, ook AI-assistenten
+User-agent: *
+Allow: /
+
+Sitemap: https://schmoller.nl/sitemap.xml
