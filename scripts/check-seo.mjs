@@ -124,7 +124,7 @@ const checks = [
       const head = html.split('<h1')[0].split('<header class="masthead">')[1] ?? '';
       if (!/class="loc-chip"[\s\S]*Enschede[\s\S]*Twente/.test(head)) return 'no Enschede · Twente label above the h1';
       if (/masthead-sub">[^<]*(Enschede|Twente)/.test(html)) return 'masthead subline should not repeat the region (label above h1 is enough)';
-      if (!/Waarom bij mij[\s\S]{0,400}uit Enschede[^<]*Twente/.test(html)) return 'no Enschede/Twente line under "Waarom bij mij"';
+      if (!/Waarom bij mij[\s\S]{0,400}in Enschede[^<]*Twent/.test(html)) return 'no Enschede/Twente line under "Waarom bij mij"';
       const t = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
       return (/Enschede/.test(t) && /Twente/.test(t)) || 'title lacks Enschede and Twente';
     },
