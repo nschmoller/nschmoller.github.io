@@ -21,8 +21,8 @@ De eigendomsvraag staat niet op de site: Algemene Voorwaarden v1.0 art. 10 zegge
 ## 6. Wat als er na oplevering iets niet werkt?
 Op maatwerksoftware zit drie maanden garantie op gebreken na levering. Daarna kun je onderhoud afnemen per uur of voor een vaste prijs per maand.
 
-## 7. Werk je alleen in Enschede en Twente?
-Ik werk vanuit Enschede voor bedrijven in heel Twente en daarbuiten. In de regio kom ik graag persoonlijk langs, of je komt bij mij op kantoor een kop koffie drinken. Verder loopt de samenwerking via Buildroom, dus afstand maakt weinig uit.
+## 7. Werk je ook buiten Twente?
+Ja, ik werk voor bedrijven in heel Nederland. Mijn kantoor staat in Enschede, dus voor bedrijven in Twente zit ik om de hoek. Waar je ook zit, ik kom graag persoonlijk langs, en je bent altijd welkom op mijn kantoor voor een kop koffie. De dagelijkse samenwerking loopt via Buildroom, dus afstand maakt weinig uit.
 
 ---
 Conflict: AV v1.0 art. 10.1–10.2 zegt dat de rechten bij de ondernemer blijven en de klant een gebruiksrecht krijgt;
