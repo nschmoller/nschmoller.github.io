@@ -68,6 +68,23 @@ const checks = [
     },
   },
   {
+    name: 'title',
+    run: () => {
+      const t = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+      if (t.length > 60) return `title is ${t.length} chars (max 60)`;
+      return (/maatwerksoftware/i.test(t) && /mkb/i.test(t)) || 'title lacks "maatwerksoftware" + "mkb"';
+    },
+  },
+  {
+    name: 'meta-description',
+    run: () => {
+      const d = meta('name', 'description') ?? '';
+      if (d.length > 160) return `description is ${d.length} chars (max 160)`;
+      if (!/maatwerksoftware/i.test(d)) return 'description lacks "maatwerksoftware"';
+      return /laten maken/i.test(d) || 'description lacks "laten maken"';
+    },
+  },
+  {
     name: 'jsonld-parses',
     run: () => {
       const blocks = jsonLdBlocks();
