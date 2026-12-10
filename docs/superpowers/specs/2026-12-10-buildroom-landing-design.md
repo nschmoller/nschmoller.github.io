@@ -146,6 +146,9 @@ English Harbour screenshots (`harbour-{home,booking}-en.webp`).
 
 ## Buildroom changes (separate repo)
 
+Not part of this feature: a separate Buildroom feature, started from the control room,
+builds this after 002 is merged and pushed (D16). Listed here so that feature has the spec.
+
 In `/Users/nschmoller/personal/buildroom` (`HomeController#show`, `config/routes.rb`):
 
 - `/` signed out → **302** to the login page (`new_session_path`). Not a 301: signed-in
@@ -184,6 +187,7 @@ live, or `/nl` and `/en` point at a 404.
 | D12 | OG image | New Buildroom image / reuse `og-image.jpg` | Reuse | No new asset needed; can add one later | Yes |
 | D14 | Page titles | Locale title only / prefix "Buildroom:" | Prefix "Buildroom:" on both NL and EN titles | The brand name in the title is the point of moving the page for search | Yes |
 | D15 | English nav/footer labels | Leave Dutch / translate | Translate the short labels myself (no new body copy) | An English page with a Dutch footer looks broken; labels are trivial | Yes |
+| D16 | Who builds the Buildroom change | This session / separate Buildroom feature | Separate feature from the control room, after 002 is live | User's choice; its own repo, tests and deploy order | Yes |
 | D13 | Structured data | `SoftwareApplication` / `WebPage` + breadcrumb | `WebPage` + `BreadcrumbList` | Buildroom is not sold on its own | Yes |
 
 ## Verification
@@ -193,7 +197,7 @@ live, or `/nl` and `/en` point at a 404.
   no horizontal scroll, no console errors, nav on one line, mobile menu works.
 - Lighthouse (mobile) on the built `/buildroom/`: performance comparable to the
   homepage (LCP target ≤ ~1s), a11y 100, SEO 100. Homepage scores unchanged.
-- After the Buildroom change is live: `curl -I` on `buildroom.schmoller.nl/` (302 →
+- (Buildroom feature) After its change is live: `curl -I` on `buildroom.schmoller.nl/` (302 →
   login when signed out), `/nl` and `/en` (301 → the new pages).
 
 ## Left to the builder

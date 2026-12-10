@@ -207,3 +207,10 @@ body.nav-scrolled .masthead-logo {
     width: 220px;
   }
 }
+
+// Below 992px the nav bar already shows the logo, so the masthead one would repeat it.
+@media (max-width: 991.98px) {
+  .masthead-logo {
+    display: none;
+  }
+}
