@@ -32,4 +32,4 @@ Elk project loopt via [Buildroom](https://buildroom.schmoller.nl/), het klantpor
 - KvK-nummer: 72723696
 - [Website](https://schmoller.nl/)
 - [LinkedIn van Niek Schmoller](https://www.linkedin.com/in/niekschmoller/)
-- [Algemene Voorwaarden (versie 1.0)](https://schmoller.nl/algemene-voorwaarden-v1.0.pdf)
+- [Algemene Voorwaarden](https://schmoller.nl/algemene-voorwaarden/)
