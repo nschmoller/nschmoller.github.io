@@ -1,6 +1,6 @@
 # Schmoller Agile Development
 
-> Niek Schmoller bouwt maatwerksoftware voor het mkb: webapplicaties, klantportalen, koppelingen en automatisering. Hij bouwt sinds 2007 webapplicaties. Klanten zien elk onderdeel voordat het gebouwd wordt en volgen de voortgang in Buildroom, zijn klantportaal.
+> Niek Schmoller bouwt vanuit Enschede maatwerksoftware voor het mkb in Twente en de rest van Nederland: webapplicaties, klantportalen, koppelingen en automatisering. Hij bouwt sinds 2007 webapplicaties. Klanten zien elk onderdeel voordat het gebouwd wordt en volgen de voortgang in Buildroom, zijn klantportaal.
 
 ## Diensten
 
