@@ -211,7 +211,8 @@ live, or `/nl` and `/en` point at a 404.
 - `npm run build && npm run check:seo`: 62/62 pass.
 - DevTools: 1440px (EN), 1000px (NL, nav on one line, tight), 375px all three pages: no horizontal scroll, logo in mobile header, mobile menu shows the Buildroom group, NL/EN and Log in under the divider; no console errors.
 - JS off (`.js` removed) on `/buildroom/` at 375px: menu open in the flow, nothing overlaps.
-- Lighthouse mobile (preview build): `/`, `/buildroom/`, `/en/buildroom/` all 100 accessibility, best practices, SEO. Trace on `/buildroom/`: LCP 78 ms unthrottled, CLS 0, no render-blocking CSS. Only hint: the 960px screenshots could save ~85 kB with smaller variants (not done).
+- Lighthouse mobile (preview build): `/`, `/buildroom/`, `/en/buildroom/` all 100 accessibility, best practices, SEO. Trace on `/buildroom/`: LCP 78 ms unthrottled, CLS 0, no render-blocking CSS. Only hint: the 960px screenshots could save ~85 kB with smaller variants.
+- Review minors fixed after review (user: "fix the minor issues"): 480w screenshot variants with `srcset`/`sizes` (phones load ~14–19 kB instead of ~39–55 kB per image); `og:locale:alternate` on both pages; hero top padding 48px when JS is off on phones; stale MOCKUP comment removed; `buildroom-assets-exist` now also requires both screenshots with 480w/960w; redundant `buildroom-built` check dropped. 63/63 pass.
 
 ## Left to the builder
 

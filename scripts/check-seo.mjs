@@ -382,7 +382,6 @@ const checks = [
       return true;
     },
   },
-  { name: 'buildroom-built', run: () => !!readPage('buildroom/index.html') },
   {
     name: 'buildroom-css-inlined',
     run: () => {
@@ -410,6 +409,12 @@ const checks = [
       const bad = [];
       for (const rel of BUILDROOM_PAGES) {
         const page = readPage(rel);
+        // Both example screenshots, each offered at 480w and 960w so phones don't download the large one.
+        const screens = page.match(/<img\b[^>]*class="example__screen"[^>]*>/g) ?? [];
+        if (screens.length !== 2) bad.push(`${rel}: expected 2 example screenshots, found ${screens.length}`);
+        for (const img of screens) {
+          if (!/srcset="[^"]* 480w,[^"]* 960w"/.test(img) || !/\ssizes="/.test(img)) bad.push(`${rel}: screenshot lacks 480w/960w srcset with sizes`);
+        }
         for (const tag of page.match(/<(img|source)\b[^>]*>/gi) ?? []) {
           const urls = [...tag.matchAll(/\s(src|srcset)="([^"]*)"/g)].flatMap((m) => m[2].split(',').map((u) => u.trim().split(/\s+/)[0]));
           for (const u of urls) {
@@ -460,6 +465,10 @@ function pageChecks({ file, lang, url, title, ogLocale }) {
       if (pmeta('property', 'og:image') !== `${SITE}og-image.jpg`) return 'og:image wrong';
       if (pmeta('property', 'og:locale') !== ogLocale) return `og:locale is ${pmeta('property', 'og:locale')}`;
       return pmeta('name', 'twitter:card') === 'summary_large_image' || 'twitter:card not summary_large_image';
+    }),
+    c('og-locale-alternate', () => {
+      const other = ogLocale === 'nl_NL' ? 'en_GB' : 'nl_NL';
+      return pmeta('property', 'og:locale:alternate') === other || `og:locale:alternate is not ${other}`;
     }),
     c('hreflang', () => {
       const links = [...page().matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => `${m[1]}=${m[2]}`).sort();

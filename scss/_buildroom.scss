@@ -1,7 +1,7 @@
 @use "variables" as *;
 @use "mixins" as *;
 
-// Buildroom page (/buildroom/). MOCKUP 002-buildroom-landing: not yet approved.
+// Buildroom pages (/buildroom/, /en/buildroom/).
 // Everything is scoped under .page-buildroom or prefixed br- so the home page
 // (which has its own .step, .steps and .cta-band) is untouched.
 
@@ -125,6 +125,14 @@ body.page-buildroom {
 @media (min-width: 992px) {
   .br-hero {
     padding: 168px 0 120px;
+  }
+}
+
+// Without JS the nav sits in the flow on phones (see _navbar), so the hero
+// doesn't need the room it keeps for the fixed nav.
+@media (max-width: 991.98px) {
+  html:not(.js) .br-hero {
+    padding-top: 48px;
   }
 }
 
