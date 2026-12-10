@@ -1,0 +1,860 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Buildroom page (/buildroom/). MOCKUP 002-buildroom-landing: not yet approved.
+// Everything is scoped under .page-buildroom or prefixed br- so the home page
+// (which has its own .step, .steps and .cta-band) is untouched.
+
+$br-ink: $navy-dark;
+$br-muted: #4b5563;
+$br-border: #dbe3ef;
+$br-surface: #f8fafc;
+
+// Buildroom's own tokens (00-tokens.css), for its logo, example screens and closing box
+$br-accent: #1d4e89;
+$br-accent-tint: #eaf1fa;
+$br-gray-900: #101828;
+$br-gray-700: #344054;
+$br-gray-500: #5d6676;
+$br-gray-400: #858e9c;
+$br-gray-300: #c9cfd8;
+$br-gray-200: #e3e6ea;
+$br-gray-100: #eef0f3;
+
+// ---------------------------------------------------------------- page chrome
+
+// No availability topbar on this page: the nav sits at the very top and always
+// shows the logo (on the home page it only appears once the masthead logo scrolls away).
+body.page-buildroom {
+  padding-top: 0;
+
+  .site-nav {
+    top: 0;
+  }
+
+  .site-nav__logo {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.site-nav__link--login {
+  color: $accent-bright;
+  font-weight: 600;
+}
+
+@media (min-width: 992px) {
+  .page-buildroom .site-nav__list {
+    align-items: center;
+  }
+
+  .site-nav__link.site-nav__link--login {
+    margin-left: 0.5em;
+    padding: 0.45em 1.1em;
+    border: 1px solid rgba($primary, 0.6);
+    border-radius: 999px;
+
+    &:hover {
+      color: $navy-dark;
+      background: $primary;
+    }
+  }
+}
+
+// Six links plus the Inloggen button: tighter spacing until the 1200px container.
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .page-buildroom .site-nav__link {
+    padding-left: 0.7em;
+    padding-right: 0.7em;
+  }
+}
+
+.br-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ----------------------------------------------------------------------- hero
+
+.br-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 112px 0 72px;
+  color: $text-on-dark;
+  background:
+    radial-gradient(ellipse at 18% 16%, rgba(29, 58, 95, 0.28) 0%, rgba(19, 40, 70, 0.10) 58%, transparent 100%),
+    radial-gradient(ellipse at 88% 84%, rgba(29, 53, 89, 0.22) 0%, rgba(20, 39, 65, 0.07) 62%, transparent 100%),
+    linear-gradient(135deg, $navy-mid 0%, $navy-dark 100%);
+}
+
+@media (min-width: 992px) {
+  .br-hero {
+    padding: 168px 0 120px;
+  }
+}
+
+.br-hero__inner {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .br-hero__inner {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 64px;
+  }
+}
+
+// The Buildroom name with its own mark, in Buildroom's navy on a white chip.
+.br-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 5px 14px 5px 6px;
+  border-radius: 999px;
+  background: $white;
+  color: $br-accent;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  @include heading-font;
+}
+
+.br-eyebrow__mark {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: $br-accent;
+}
+
+.br-hero__title {
+  margin-bottom: 20px;
+  font-size: 32px;
+  color: $white;
+}
+
+@media (min-width: 768px) {
+  .br-hero__title {
+    font-size: 48px;
+  }
+}
+
+.br-hero__lead {
+  max-width: 600px;
+  margin-bottom: 32px;
+  font-size: 17px;
+  color: $text-on-dark;
+}
+
+@media (min-width: 768px) {
+  .br-hero__lead {
+    font-size: 19px;
+  }
+}
+
+.br-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+.br-hero__company {
+  margin: 0;
+  max-width: 220px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba($text-on-dark, 0.7);
+}
+
+// ------------------------------------------------------ Buildroom example screens
+
+// Ported from Buildroom (app/assets/stylesheets/00-tokens.css, 03-forms.css,
+// 04-components.css) so the examples look like the real app. Tokens are written
+// as values; every rule is scoped under .example-frame, and schmoller.nl rules
+// that would otherwise reach in (.field, p line-height, headings) are reset here.
+// Buildroom uses Inter, which schmoller.nl already self-hosts.
+
+.example-frame {
+  // Buildroom tokens, as custom properties local to the frame
+  --br-gray-900: #{$br-gray-900};
+  --br-gray-700: #{$br-gray-700};
+  --br-gray-500: #{$br-gray-500};
+  --br-gray-400: #{$br-gray-400};
+  --br-gray-300: #{$br-gray-300};
+  --br-gray-200: #{$br-gray-200};
+  --br-gray-100: #{$br-gray-100};
+  --br-accent: #{$br-accent};
+  --br-accent-tint: #{$br-accent-tint};
+  --br-step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.85rem);
+  --br-step-0: clamp(0.95rem, 0.92rem + 0.15vw, 1rem);
+  --br-step-1: clamp(1.1rem, 1.04rem + 0.3vw, 1.25rem);
+  --br-shadow-md: 0 0.5rem 1.5rem -0.5rem rgb(16 24 40 / 15%);
+
+  display: grid;
+  min-width: 0;
+  padding: 0 0.75rem 0.75rem;
+  border: 1px solid var(--br-gray-200);
+  border-radius: 1rem;
+  background: var(--br-gray-100);
+  box-shadow: var(--br-shadow-md);
+  color: var(--br-gray-700);
+  font-family: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: var(--br-step-0);
+  line-height: 1.6;
+  text-align: left;
+
+  p {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .example-frame__bar {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.5rem 0.25rem;
+    color: var(--br-gray-500);
+    font-size: var(--br-step--1);
+    white-space: nowrap;
+    overflow: hidden;
+
+    strong {
+      color: var(--br-gray-900);
+    }
+  }
+
+  .example-frame__mark {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--br-accent);
+  }
+
+  // The example itself (decoration: aria-hidden + inert in the HTML)
+  .example {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    padding: 1.5rem;
+    border: 1px solid var(--br-gray-200);
+    border-radius: 0.625rem;
+    background: $white;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .card__eyebrow {
+    color: var(--br-gray-500);
+    font-size: var(--br-step--1);
+    font-weight: 600;
+  }
+
+  .card__header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .card__title {
+    color: var(--br-gray-900);
+    font-size: var(--br-step-1);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .card__meta {
+    color: var(--br-gray-500);
+    font-size: var(--br-step--1);
+  }
+
+  .story {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 70ch;
+    overflow-wrap: break-word;
+  }
+
+  // Badges: a workflow status, the colour only reinforces the label
+  .badge {
+    display: inline-flex;
+    justify-self: start;
+    gap: 0.25rem;
+    align-items: center;
+    max-width: 100%;
+    padding: 0.125rem 0.75rem;
+    border-radius: 100vmax;
+    background: var(--br-gray-100);
+    color: var(--br-gray-700);
+    font-size: var(--br-step--1);
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .badge--attention { background: #fdf1dc; color: #8a4b08; }
+  .badge--success { background: #e3f3e8; color: #1e6b3a; }
+  .badge--info { background: var(--br-accent-tint); color: var(--br-accent); }
+
+  .badge--outline {
+    border: 1px solid var(--br-gray-300);
+    background: transparent;
+    color: var(--br-gray-500);
+  }
+
+  // Plan list
+  .plan-list {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .plan-item {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.5rem 0.75rem;
+    align-items: start;
+    padding: 0.75rem;
+    border: 1px solid var(--br-gray-200);
+    border-radius: 0.625rem;
+    background: $white;
+  }
+
+  .plan-item__number {
+    color: var(--br-gray-500);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .plan-item__body {
+    display: grid;
+    gap: 0.25rem;
+    overflow-wrap: break-word;
+  }
+
+  .plan-item__title {
+    color: var(--br-gray-900);
+    font-size: var(--br-step-0);
+    font-weight: 600;
+  }
+
+  .plan-item__status {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 2;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  // From md the status sits on the right of the title, as in Buildroom
+  @media (min-width: 40rem) {
+    .plan-item {
+      grid-template-columns: 2rem minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .plan-item__status {
+      grid-column: 3;
+    }
+  }
+
+  // Buttons (spans here: nothing in an example can be clicked)
+  .button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .button {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.5rem;
+    border: 1px solid var(--br-accent);
+    border-radius: 0.375rem;
+    background: var(--br-accent);
+    color: $white;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .button--secondary {
+    border-color: var(--br-gray-400);
+    background: $white;
+    color: var(--br-gray-900);
+  }
+
+  // Questions form
+  .field {
+    display: grid;
+    gap: 0.25rem;
+    align-content: start;
+    margin: 0;
+  }
+
+  .field__label {
+    color: var(--br-gray-900);
+    font-weight: 600;
+  }
+
+  .textarea {
+    width: 100%;
+    min-height: 4.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--br-gray-400);
+    border-radius: 0.375rem;
+    background: $white;
+    color: var(--br-gray-900);
+    font: inherit;
+    resize: none;
+  }
+
+  // Hours meter
+  .meter {
+    display: block;
+    width: 100%;
+    height: 0.75rem;
+    overflow: hidden;
+    border: 1px solid var(--br-gray-400);
+    border-radius: 100vmax;
+    background: var(--br-gray-100);
+    color: var(--br-accent);
+    appearance: none;
+  }
+
+  .meter::-webkit-progress-bar { background: var(--br-gray-100); }
+  .meter::-webkit-progress-value { background: var(--br-accent); }
+  .meter::-moz-progress-bar { background: var(--br-accent); }
+
+  // Screen designs inside the proposal
+  .example__screens {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .example__screen {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--br-gray-200);
+    border-radius: 0.375rem;
+    background: var(--br-gray-100);
+  }
+}
+
+.example-frame > .example {
+  box-shadow: none;
+}
+
+// The opening card: a label on Buildroom's tinted background instead of a window bar
+.example-frame.example-frame--labelled {
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 0;
+  background: $br-accent-tint;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.55);
+
+  > .example {
+    box-shadow: var(--br-shadow-md);
+  }
+
+  @media (min-width: 40rem) {
+    padding: 1rem;
+  }
+}
+
+.example-frame .example-frame__label {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-self: start;
+  padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+  border-radius: 100vmax;
+  background: $white;
+  color: var(--br-accent);
+  font-size: var(--br-step--1);
+  font-weight: 600;
+}
+
+// ---------------------------------------------------------------------- steps
+
+section.br-steps-section {
+  background: $white;
+}
+
+// As in Buildroom: one step per row, text (with its number) first; from 64rem
+// the example sits to the right, every step the same way round.
+.br-step-list {
+  display: grid;
+  gap: 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 64rem) {
+  .br-step-list {
+    gap: 5rem;
+  }
+}
+
+.br-step {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 64rem) {
+  .br-step {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem;
+  }
+}
+
+.br-step__body {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  align-content: start;
+
+  > p {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 16px;
+    color: $br-muted;
+  }
+}
+
+// From md the text lines up beside the number; numbers form one column.
+@media (min-width: 40rem) {
+  .br-step__body > p {
+    grid-column: 2;
+  }
+
+  .br-step__body > .br-step__number {
+    grid-row: span 2;
+    align-self: start;
+  }
+}
+
+.br-step__number {
+  display: grid;
+  align-self: center;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: $navy-dark;
+  color: $primary;
+  font-size: 18px;
+  font-weight: 700;
+  @include heading-font;
+}
+
+.br-step__title {
+  align-self: center;
+  margin: 0;
+  font-size: 21px;
+  color: $br-ink;
+}
+
+@media (min-width: 768px) {
+  .br-step__title {
+    font-size: 24px;
+  }
+}
+
+// ----------------------------------------------------------------- comparison
+
+section.br-compare-section {
+  padding-bottom: 72px;
+  background: $br-surface;
+}
+
+// Phones: each row becomes a card with the topic as its title and the two
+// answers labelled underneath. From 768px it is a normal three-column table.
+.br-compare {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  font-size: 16px;
+
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  tbody {
+    display: grid;
+    gap: 16px;
+  }
+
+  tr {
+    display: grid;
+    gap: 10px;
+    padding: 18px 20px;
+    border: 1px solid $br-border;
+    border-radius: 12px;
+    background: $white;
+  }
+
+  th[scope="row"] {
+    text-align: left;
+    font-size: 17px;
+    color: $br-ink;
+    @include heading-font;
+  }
+
+  td {
+    display: grid;
+    gap: 2px;
+    color: $br-muted;
+    line-height: 1.55;
+
+    &::before {
+      content: attr(data-label);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #64748b;
+      @include heading-font;
+    }
+  }
+
+  td.br-compare__ours {
+    padding: 10px 12px;
+    border-left: 3px solid $primary;
+    border-radius: 6px;
+    background: rgba($primary, 0.08);
+    color: $br-ink;
+    font-weight: 600;
+
+    &::before {
+      color: $primary-text;
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .br-compare {
+    display: table;
+    overflow: hidden;
+    border: 1px solid $br-border;
+    border-radius: 12px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: $white;
+
+    thead {
+      position: static;
+      display: table-header-group;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip: auto;
+    }
+
+    tbody {
+      display: table-row-group;
+    }
+
+    tr {
+      display: table-row;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+    }
+
+    th,
+    td {
+      display: table-cell;
+      padding: 18px 24px;
+      border-bottom: 1px solid $br-border;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    thead th {
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #64748b;
+      background: $br-surface;
+      @include heading-font;
+    }
+
+    thead th.br-compare__ours {
+      color: $primary-text;
+      background: rgba($primary, 0.1);
+    }
+
+    th[scope="row"] {
+      width: 26%;
+      font-size: 16px;
+    }
+
+    td::before {
+      content: none;
+    }
+
+    td.br-compare__ours {
+      padding: 18px 24px;
+      border-left: 0;
+      border-radius: 0;
+      background: rgba($primary, 0.06);
+    }
+  }
+}
+
+// ------------------------------------------------------------------------- AI
+
+// A full-width dark band in schmoller.nl's navy (as the hero), so it reads as
+// its own block between the light comparison table and the closing box. The
+// last blocks use less than the site's default 100/150px section padding.
+section.br-ai-section {
+  padding: 64px 0;
+  color: $text-on-dark;
+  background:
+    radial-gradient(ellipse at 18% 16%, rgba(29, 58, 95, 0.28) 0%, rgba(19, 40, 70, 0.10) 58%, transparent 100%),
+    linear-gradient(135deg, $navy-mid 0%, $navy-dark 100%);
+}
+
+@media (min-width: 992px) {
+  section.br-ai-section {
+    padding: 80px 0;
+  }
+}
+
+.br-ai {
+  max-width: 820px;
+}
+
+.br-ai__title {
+  margin-bottom: 14px;
+  font-size: 24px;
+  color: $white;
+}
+
+@media (min-width: 768px) {
+  .br-ai__title {
+    font-size: 32px;
+  }
+}
+
+.br-ai__title::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 16px;
+  border-radius: 2px;
+  background: $primary;
+}
+
+.br-ai__text {
+  margin: 0;
+  font-size: 17px;
+  color: $text-on-dark;
+}
+
+// -------------------------------------------------------------------- closing
+
+// A contained box in Buildroom's navy, as the original .cta-band.
+section.br-closing-section {
+  padding: 72px 0 80px;
+  background: $white;
+}
+
+.br-cta {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: 3rem 2rem;
+  border-radius: 1rem;
+  background: $br-accent;
+  color: $white;
+}
+
+@media (max-width: 575px) {
+  .br-cta {
+    padding: 2rem 1.5rem;
+  }
+}
+
+.br-cta__title {
+  max-width: 24ch;
+  margin: 0;
+  font-size: 28px;
+  color: $white;
+}
+
+@media (min-width: 768px) {
+  .br-cta__title {
+    font-size: 34px;
+  }
+}
+
+.br-cta__text {
+  max-width: 52ch;
+  margin: 0;
+  font-size: 17px;
+  color: rgba($white, 0.9);
+}
+
+.br-cta__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid $white;
+  border-radius: 0.375rem;
+  background: $white;
+  color: $br-accent;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  &:hover,
+  &:focus-visible {
+    border-color: $br-accent-tint;
+    background: $br-accent-tint;
+    color: #163b68;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 2px;
+  }
+}
