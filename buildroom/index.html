@@ -34,6 +34,8 @@
 
     <!-- Self-hosted fonts (scss/_fonts.scss); headings use Montserrat -->
     <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- Linked (not imported from JS) so dev serves it render-blocking; the build inlines it -->
+    <link rel="stylesheet" href="/scss/buildroom-page.scss">
 
     <script type="application/ld+json">
     {
@@ -413,14 +415,14 @@
             <ul class="site-footer__list">
               <li><a href="/buildroom/">Over Buildroom</a></li>
               <li><a href="https://buildroom.schmoller.nl/">Buildroom klantportaal</a></li>
-              <li><a href="/algemene-voorwaarden-v1.0.pdf">Algemene Voorwaarden</a></li>
+              <li><a href="/algemene-voorwaarden/">Algemene Voorwaarden</a></li>
             </ul>
           </div>
         </div>
         <div class="site-footer__bottom">
           <span>© <span data-year>2026</span> Schmoller Agile Development · KvK 72723696</span>
           <span class="site-footer__bottom-links">
-            <a href="/algemene-voorwaarden-v1.0.pdf">Algemene Voorwaarden (versie 1.0)</a>
+            <a href="/algemene-voorwaarden/">Algemene Voorwaarden</a>
             <a class="js-scroll-trigger" href="#page-top">Naar boven ↑</a>
           </span>
         </div>

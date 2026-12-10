@@ -194,6 +194,7 @@ live, or `/nl` and `/en` point at a 404.
 | D19 | Language switch look | Flags / text links | Plain "NL EN" text links after the Buildroom group, current one white and bold, other dimmed | Flags mean countries, not languages; smallest thing that fits the nav | No |
 | D20 | English nav/footer labels (D15) | — | Nav: Contact, Buildroom, NL/EN, Log in; toggle "Open menu". Footer: Navigation, Services/How I work/Experience/FAQ each with "(Dutch)" and `hreflang="nl"`, Contact, For clients, About Buildroom, Buildroom client portal, Terms and conditions (Dutch), Back to top; blurb "Custom software for small and medium-sized businesses. Based in Enschede, working across the Netherlands."; "Enschede, the Netherlands" | Tells English visitors which links go to Dutch content | No |
 | D21 | English footer "Contact" | `/#contact` (Dutch form) / Buildroom's English form | English form, same as nav and CTAs | One contact target per page; the plan's check forbids `/#contact` on the English page | No |
+| D22 | After rebasing onto master (003 terms page) | — | Buildroom pages link `scss/buildroom-page.scss` in `<head>` like the other pages (master's convention, its `css-linked-in-source-head` check now covers them); footers link `/algemene-voorwaarden/` instead of the old PDF (EN: "Terms and conditions (Dutch)"); the terms page footer gets "Over Buildroom" like the homepage | Keeps all four pages' footers and CSS loading consistent | No |
 
 ## Verification
 

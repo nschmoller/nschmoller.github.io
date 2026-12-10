@@ -258,6 +258,8 @@ const checks = [
       const pages = [
         ['index.html', 'scss/agency.scss', 'src/main.js'],
         ['algemene-voorwaarden/index.html', 'scss/av.scss', 'src/legal.js'],
+        ['buildroom/index.html', 'scss/buildroom-page.scss', 'src/buildroom.js'],
+        ['en/buildroom/index.html', 'scss/buildroom-page.scss', 'src/buildroom.js'],
       ];
       for (const [page, css, js] of pages) {
         const head = readFileSync(join(import.meta.dirname, '..', page), 'utf8').split('</head>')[0];
@@ -289,6 +291,8 @@ const checks = [
       if (/<link[^>]*rel="stylesheet"/i.test(av)) return '<link rel="stylesheet"> not inlined';
       if (!/<style[\s>]/.test(av.split('</head>')[0])) return 'no <style> in <head>';
       if (av.includes('<!--av:')) return 'unfilled av: placeholder';
+      const footer = av.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0] ?? '';
+      if (!footer.includes('href="/buildroom/"')) return 'footer lacks "Over Buildroom" (/buildroom/)';
       const articles = (av.match(/class="av-article"/g) ?? []).length;
       if (articles !== 15) return `expected 15 articles, found ${articles}`;
       const pdf = av.match(/class="btn av-download__btn" href="\/([^"]+\.pdf)"/)?.[1];
@@ -503,8 +507,9 @@ function pageChecks({ file, lang, url, title, ogLocale }) {
     }),
     c('footer', () => {
       const f = page().match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0] ?? '';
-      const missing = [url.slice(SITE.length - 1), 'https://buildroom.schmoller.nl/'].filter((h) => !f.includes(`href="${h}"`));
-      return missing.length === 0 || `footer links missing: ${missing.join(', ')}`;
+      const missing = [url.slice(SITE.length - 1), 'https://buildroom.schmoller.nl/', '/algemene-voorwaarden/'].filter((h) => !f.includes(`href="${h}"`));
+      if (missing.length) return `footer links missing: ${missing.join(', ')}`;
+      return !/href="\/algemene-voorwaarden-v[\d.]+\.pdf"/.test(f) || 'footer still links the old terms PDF';
     }),
   ];
 }
