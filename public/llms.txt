@@ -29,6 +29,7 @@ Elk project loopt via [Buildroom](https://buildroom.schmoller.nl/), het klantpor
 
 - E-mail: [info@schmoller.nl](mailto:info@schmoller.nl)
 - Telefoon: 06 13 38 36 56
+- KvK-nummer: 72723696
 - [Website](https://schmoller.nl/)
 - [LinkedIn van Niek Schmoller](https://www.linkedin.com/in/niekschmoller/)
 - [Algemene Voorwaarden (versie 1.0)](https://schmoller.nl/algemene-voorwaarden-v1.0.pdf)

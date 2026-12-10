@@ -171,6 +171,7 @@ const checks = [
         .filter((h) => !f.includes(`href="${h}"`));
       if (missing.length) return `footer links missing: ${missing.join(', ')}`;
       if (!/Enschede/.test(f) || !/heel Nederland/.test(f)) return 'footer blurb must name Enschede and heel Nederland';
+      if (!/KvK 72723696/.test(f)) return 'KvK number missing from footer';
       return /© <span data-year>\d{4}<\/span> Schmoller Agile Development/.test(f) || 'footer copyright line missing';
     },
   },
@@ -203,6 +204,7 @@ const checks = [
       const missingAreas = ['Enschede', 'Twente', 'Nederland'].filter((n) => !areas.includes(n));
       if (missingAreas.length) return `areaServed lacks ${missingAreas.join(', ')}`;
       if (b.address?.addressLocality !== 'Enschede') return 'address.addressLocality not Enschede';
+      if (b.identifier?.value !== '72723696') return 'KvK identifier missing from JSON-LD';
       if (b.founder?.['@id'] !== `${SITE}#niek`) return 'founder not #niek';
       const offered = (b.hasOfferCatalog?.itemListElement ?? []).map((o) => o.itemOffered?.name);
       const missing = serviceTitles().filter((t) => !offered.includes(t));
