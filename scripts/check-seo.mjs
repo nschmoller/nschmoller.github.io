@@ -15,6 +15,15 @@ const meta = (attr, name) => {
 };
 const distFile = (rel) => join(dist, rel);
 const readDist = (rel) => (existsSync(distFile(rel)) ? readFileSync(distFile(rel), 'utf8') : null);
+// Built HTML of a page, e.g. readPage('buildroom/index.html'); throws if missing.
+const readPage = (rel) => {
+  const page = readDist(rel);
+  if (page === null) throw new Error(`dist/${rel} missing`);
+  return page;
+};
+// Contents of the inline <style> blocks of a built page.
+const pageCss = (page) => [...page.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('');
+const BUILDROOM_PAGES = ['buildroom/index.html'];
 
 const checks = [
   {
@@ -219,7 +228,7 @@ const checks = [
       const pkg = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'package.json'), 'utf8'));
       const deps = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
       if (deps.some((d) => /bootstrap/i.test(d))) return 'bootstrap still in package.json';
-      const files = ['index.html', ...readdirSync(join(dist, 'assets')).filter((f) => /\.(css|js)$/.test(f)).map((f) => `assets/${f}`)];
+      const files = ['index.html', ...BUILDROOM_PAGES, ...readdirSync(join(dist, 'assets')).filter((f) => /\.(css|js)$/.test(f)).map((f) => `assets/${f}`)];
       const hit = files.filter((f) => /bootstrap/i.test(readDist(f)));
       return hit.length === 0 || `"bootstrap" found in ${hit.join(', ')}`;
     },
@@ -293,6 +302,45 @@ const checks = [
   {
     name: 'old-av-pdf-url',
     run: () => existsSync(distFile('algemene-voorwaarden-v1.0.pdf')) || 'dist/algemene-voorwaarden-v1.0.pdf missing (sent quotes link to it)',
+  },
+  { name: 'buildroom-built', run: () => !!readPage('buildroom/index.html') },
+  {
+    name: 'buildroom-css-inlined',
+    run: () => {
+      for (const rel of BUILDROOM_PAGES) {
+        const page = readPage(rel);
+        if (/<link[^>]*rel="stylesheet"/i.test(page)) return `<link rel="stylesheet"> still in ${rel}`;
+        const head = page.split('</head>')[0];
+        if (!/<style[\s>]/.test(head)) return `no <style> in <head> of ${rel}`;
+        if (!pageCss(head).includes('.example-frame')) return `inline CSS of ${rel} lacks .example-frame`;
+      }
+      return true;
+    },
+  },
+  {
+    name: 'home-css-clean',
+    run: () => {
+      const css = pageCss(html);
+      const hit = ['.br-', '.example-frame', '.plan-list'].filter((s) => css.includes(s));
+      return hit.length === 0 || `homepage CSS contains Buildroom rules: ${hit.join(', ')}`;
+    },
+  },
+  {
+    name: 'buildroom-assets-exist',
+    run: () => {
+      const bad = [];
+      for (const rel of BUILDROOM_PAGES) {
+        const page = readPage(rel);
+        for (const tag of page.match(/<(img|source)\b[^>]*>/gi) ?? []) {
+          const urls = [...tag.matchAll(/\s(src|srcset)="([^"]*)"/g)].flatMap((m) => m[2].split(',').map((u) => u.trim().split(/\s+/)[0]));
+          for (const u of urls) {
+            if (!u.startsWith('/')) bad.push(`${rel}: relative ${u}`);
+            else if (!existsSync(distFile(u.slice(1)))) bad.push(`${rel}: missing ${u}`);
+          }
+        }
+      }
+      return bad.length === 0 || bad.join(' | ');
+    },
   },
 ];
 

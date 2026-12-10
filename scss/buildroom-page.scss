@@ -1,0 +1,10 @@
+// CSS entry for the Buildroom pages (/buildroom/, /en/buildroom/).
+// Shares the homepage's base, nav and footer; page styles live in _buildroom.
+@use "variables" as *;
+@use "mixins" as *;
+@use "fonts";
+@use "base";
+@use "global";
+@use "navbar";
+@use "buildroom";
+@use "footer";
