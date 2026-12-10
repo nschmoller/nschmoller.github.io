@@ -162,6 +162,19 @@ const checks = [
     },
   },
   {
+    name: 'footer',
+    run: () => {
+      const f = html.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0];
+      if (!f) return 'no <footer class="site-footer">';
+      const missing = ['#aanbod', '#werkwijze', '#ervaring', '#faq', '#contact', 'mailto:info@schmoller.nl', 'tel:0613383656',
+        'https://buildroom.schmoller.nl/', '/algemene-voorwaarden-v1.0.pdf', 'https://www.linkedin.com/in/niekschmoller/', '#page-top']
+        .filter((h) => !f.includes(`href="${h}"`));
+      if (missing.length) return `footer links missing: ${missing.join(', ')}`;
+      if (!/Enschede/.test(f) || !/heel Nederland/.test(f)) return 'footer blurb must name Enschede and heel Nederland';
+      return /© <span data-year>\d{4}<\/span> Schmoller Agile Development/.test(f) || 'footer copyright line missing';
+    },
+  },
+  {
     name: 'jsonld-parses',
     run: () => {
       const blocks = jsonLdBlocks();

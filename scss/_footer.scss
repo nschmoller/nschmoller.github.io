@@ -1,102 +1,139 @@
 @use "variables" as *;
 @use "mixins" as *;
 
-$border-navy: #c5d3e8;
+$footer-rule: #e2e8f0;
 
-// Styling for the footer
-footer {
-  padding: 40px 0;
-  background-color: #f1f5f9;
-  border-top: 1px solid $border-navy;
-  text-align: center;
+// Footer: brand + three link columns, bottom bar
+.site-footer {
+  padding: 72px 0 28px;
+  background-color: #f8fafc;
+  border-top: 1px solid $footer-rule;
+  color: #334155;
 }
 
-// Logo, contact and social: stacked on phones, three columns from 768px
 .site-footer__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: 1rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px 24px;
 }
-@media (min-width: 768px) {
-  // Thirds with a 24px gutter, measured like the rest of the page grid
+
+@media (min-width: 992px) {
   .site-footer__grid {
-    display: flex;
-    margin-right: -0.75rem;
-    margin-left: -0.75rem;
-    > * {
-      flex: 0 0 auto;
-      width: 33.33333333%;
-      padding-right: 0.75rem;
-      padding-left: 0.75rem;
-    }
-  }
-  .site-footer__brand {
-    text-align: left;
-  }
-  .site-footer__social {
-    text-align: right;
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+    gap: 40px;
   }
 }
 
-// Footer logo
-.footer-logo {
-  display: block;
-  margin-bottom: 8px;
+.site-footer__brand {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 992px) {
+  .site-footer__brand {
+    grid-column: auto;
+  }
+}
+
+.site-footer__logo {
+  display: inline-block;
   img {
+    display: block;
     height: 56px;
     width: auto;
-    display: inline-block;
+    margin-left: -21px; // the logo SVG's own left whitespace
   }
 }
 
-// Footer contact info
-.footer-contact {
-  font-size: 13px;
-  line-height: 26px; // keeps each link a 24px+ touch target
-  color: #4b5563;
+.site-footer__blurb {
+  max-width: 32ch;
+  margin: 16px 0 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.site-footer__social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: $navy-dark;
+  color: $white;
+  font-size: 18px;
+  transition: background-color 0.2s, color 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    background: $primary;
+    color: $navy-dark;
+  }
+}
+
+.site-footer__heading {
   @include heading-font;
-  a {
-    display: inline-block;
-    color: #4b5563;
-    &:hover { color: $primary; }
-  }
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $navy-dark;
+  margin: 0 0 14px;
 }
 
-ul.social-buttons {
-  padding-left: 0;
-  margin-bottom: 0;
+.site-footer__list {
   list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+
   li {
-    display: inline-block;
-    a {
-      font-size: 20px;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      height: 40px;
-      padding: 0 14px;
-      -webkit-transition: all 0.3s;
-      -moz-transition: all 0.3s;
-      transition: all 0.3s;
-      color: white;
-      border-radius: 999px;
-      outline: none;
-      background-color: $navy-dark;
-      &:active,
-      &:focus,
-      &:hover {
-        background-color: $primary;
-        color: $navy-dark;
-      }
-      .social-label {
-        font-size: 12px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        @include heading-font;
-      }
+    min-height: 32px; // 24px+ touch targets with room between them
+    display: flex;
+    align-items: center;
+  }
+
+  a {
+    color: #334155;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: $primary-text;
+      text-decoration: underline;
     }
   }
 }
 
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 24px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid $footer-rule;
+  font-size: 13px;
+  color: #64748b;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    color: #64748b;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: $primary-text;
+      text-decoration: underline;
+    }
+  }
+}
+
+.site-footer__bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}

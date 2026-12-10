@@ -1,6 +1,12 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", function() {
+  // Keep the footer copyright year current
+  var yearEl = document.querySelector("[data-year]");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
   var mainNav = document.body.querySelector("#mainNav");
 
   var updateNavShrink = function() {
