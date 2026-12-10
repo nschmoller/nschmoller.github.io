@@ -17,11 +17,11 @@ test('pdfPath', () => {
 
 test('fills template', () => {
   const out = transform(plugin(), template, templatePath);
-  assert.match(out, /Versie 1\.0/);
-  assert.match(out, /14-3-2024/);
-  assert.match(out, /href="\/algemene-voorwaarden-v1\.0\.pdf"/);
+  assert.match(out, /Versie 1\.1/);
+  assert.match(out, /10-12-2026/);
+  assert.match(out, /href="\/algemene-voorwaarden-v1\.1\.pdf"/);
   assert.match(out, /id="artikel-15"/);
-  assert.match(out, /Professionele algemene voorwaarden/);
+  assert.doesNotMatch(out, /av-intro|Professionele algemene voorwaarden/);
   assert.doesNotMatch(out, /<!--av:/);
 });
 

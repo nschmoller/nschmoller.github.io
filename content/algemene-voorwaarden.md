@@ -1,11 +1,7 @@
 # Algemene Voorwaarden
 ## Schmoller Agile Development
 
-*Versie: 1.0 | 14-3-2024*
-
----
-
-Professionele algemene voorwaarden voor Schmoller Agile Development, een eenmanszaak gespecialiseerd in maatwerk software ontwikkeling. De voorwaarden dekken alle aspecten van digitale producten en diensten, met betalingstermijn van 14 dagen, beperkte aansprakelijkheid, intellectuele eigendomsbescherming, geheimhouding en AVG-compliance. Nederlandse jurisdictie is van toepassing.
+*Versie: 1.1 | 10-12-2026*
 
 ---
 

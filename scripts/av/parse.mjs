@@ -153,5 +153,7 @@ export function renderArticles(doc) {
 }
 
 export function renderIntro(doc) {
-  return doc.intro.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n');
+  if (doc.intro.length === 0) return '';
+  const paragraphs = doc.intro.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n');
+  return `<div class="av-intro">\n${paragraphs}\n</div>`;
 }

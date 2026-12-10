@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseAv, renderArticles, contentHash } from './parse.mjs';
+import { parseAv, renderArticles, renderIntro, contentHash } from './parse.mjs';
 
 const source = readFileSync(join(import.meta.dirname, '..', '..', 'content', 'algemene-voorwaarden.md'), 'utf8');
 
@@ -24,9 +24,9 @@ test('parses the real file', () => {
   const doc = parseAv(source);
   assert.equal(doc.title, 'Algemene Voorwaarden');
   assert.equal(doc.subtitle, 'Schmoller Agile Development');
-  assert.equal(doc.version, '1.0');
-  assert.equal(doc.date, '14-3-2024');
-  assert.match(doc.intro[0], /^Professionele algemene voorwaarden/);
+  assert.equal(doc.version, '1.1');
+  assert.equal(doc.date, '10-12-2026');
+  assert.deepEqual(doc.intro, []);
   assert.equal(doc.articles.length, 15);
   assert.equal(doc.articles[0].title, 'Definities');
   assert.equal(doc.articles[0].clauses[0].items.length, 6);
@@ -108,4 +108,9 @@ test('contentHash ignores formatting, not text or version-independent fields', (
   assert.equal(contentHash(parseAv(source.replace(/\n/g, '  \r\n'))), base);
   assert.notEqual(contentHash(parseAv(source.replace('€ 25.000', '€ 50.000'))), base);
   assert.equal(contentHash(parseAv(source.replace('Versie: 1.0', 'Versie: 1.1'))), base);
+});
+
+test('renderIntro wraps paragraphs and renders nothing without intro', () => {
+  assert.equal(renderIntro({ intro: [] }), '');
+  assert.equal(renderIntro({ intro: ['A & B'] }), '<div class="av-intro">\n<p>A &amp; B</p>\n</div>');
 });
