@@ -244,6 +244,17 @@ const checks = [
     },
   },
   {
+    // In dev, CSS imported from JS only appears after the module runs: a flash of unstyled content.
+    name: 'css-linked-in-source-head',
+    run: () => {
+      const source = readFileSync(join(import.meta.dirname, '..', 'index.html'), 'utf8');
+      const head = source.split('</head>')[0];
+      if (!/<link[^>]*rel="stylesheet"[^>]*href="\/scss\/agency\.scss"/.test(head)) return 'scss/agency.scss not linked in source <head>';
+      const main = readFileSync(join(import.meta.dirname, '..', 'src', 'main.js'), 'utf8');
+      return !/\.scss/.test(main) || 'src/main.js still imports SCSS';
+    },
+  },
+  {
     name: 'fonts-self-hosted',
     run: () => {
       const fontsDir = join(dist, 'fonts');

@@ -30,6 +30,7 @@
     <!-- Icons: Font Awesome Free (CC BY 4.0), https://fontawesome.com/license/free -->
     <!-- Self-hosted fonts (scss/_fonts.scss); the masthead heading uses Montserrat -->
     <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- Linked (not imported from JS) so dev serves it render-blocking; the build inlines it -->
 
     <!-- Marks JS as available before first paint, so the mobile menu starts folded -->
     <script>document.documentElement.classList.add('js')</script>
