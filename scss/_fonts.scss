@@ -20,3 +20,26 @@ $latin-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+0
   src: url('/fonts/inter-latin.woff2') format('woff2');
   unicode-range: $latin-range;
 }
+
+// Fallbacks sized like the real fonts (widths measured against Arial and Arial Bold), so
+// the text barely moves when Montserrat and Inter swap in (keeps CLS low).
+@mixin fallback($family, $weight, $local, $size, $ascent, $descent) {
+  @font-face {
+    font-family: $family;
+    font-weight: $weight;
+    src: $local;
+    size-adjust: $size;
+    ascent-override: $ascent;
+    descent-override: $descent;
+    line-gap-override: 0%;
+    // Same range as the real fonts, so other characters (→) keep their usual fallback
+    unicode-range: $latin-range;
+  }
+}
+$arial: local('Arial'), local('ArialMT');
+$arial-bold: local('Arial Bold'), local('Arial-BoldMT');
+
+@include fallback('Montserrat Fallback', 100 500, $arial, 112.3%, 86.2%, 22.4%);
+@include fallback('Montserrat Fallback', 600 900, $arial-bold, 110.8%, 87.4%, 22.7%);
+@include fallback('Inter Fallback', 100 500, $arial, 106.6%, 90.9%, 22.7%);
+@include fallback('Inter Fallback', 600 900, $arial-bold, 101.2%, 95.7%, 23.9%);

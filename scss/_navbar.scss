@@ -189,6 +189,7 @@ body {
   padding-left: 0;
   margin-bottom: 0;
   list-style: none;
+  text-transform: uppercase;
   overflow: hidden;
 }
 
@@ -198,7 +199,6 @@ body {
   font-size: 90%;
   font-weight: 400;
   letter-spacing: 1px;
-  text-transform: uppercase;
   text-decoration: none;
   color: $white;
   transition: color 0.15s ease-in-out;
@@ -209,9 +209,22 @@ body {
   }
 }
 
-// Without JS the menu stays open, so the button has nothing to do
-html:not(.js) .site-nav__toggle {
-  display: none;
+// Without JS the menu stays open, so the button has nothing to do. The bar never
+// shrinks then, so it keeps its dark background; on phones it sits in the page flow
+// so the open links don't cover the content.
+html:not(.js) {
+  .site-nav__toggle {
+    display: none;
+  }
+  .site-nav {
+    background-color: $navy-dark;
+  }
+}
+@media (max-width: 991.98px) {
+  html:not(.js) .site-nav {
+    position: relative;
+    top: 0;
+  }
 }
 
 @media (min-width: 992px) {

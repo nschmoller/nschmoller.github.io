@@ -19,9 +19,17 @@ footer {
   align-items: center;
 }
 @media (min-width: 768px) {
+  // Thirds with a 24px gutter, measured like the rest of the page grid
   .site-footer__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 1.5rem;
+    display: flex;
+    margin-right: -0.75rem;
+    margin-left: -0.75rem;
+    > * {
+      flex: 0 0 auto;
+      width: 33.33333333%;
+      padding-right: 0.75rem;
+      padding-left: 0.75rem;
+    }
   }
   .site-footer__brand {
     text-align: left;
