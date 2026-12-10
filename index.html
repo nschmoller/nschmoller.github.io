@@ -32,6 +32,8 @@
     <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <link href="/src/main.js" rel="modulepreload">
+    <!-- Marks JS as available before first paint, so the mobile menu starts folded -->
+    <script>document.documentElement.classList.add('js')</script>
 
     <script type="application/ld+json">
     {
@@ -91,37 +93,37 @@
   <body id="page-top">
 
     <div class="availability-topbar" role="region" aria-label="Nieuw: Buildroom">
-      <div class="container availability-topbar__inner">
+      <div class="wrap availability-topbar__inner">
         <a class="availability-topbar__text js-scroll-trigger" href="#werkwijze">
-          <span class="d-none d-md-inline">Nieuw: Buildroom, het klantportaal waarin je elk onderdeel ziet voordat het gebouwd wordt</span>
-          <span class="d-md-none">Nieuw: Buildroom, mijn klantportaal &rarr;</span>
+          <span class="availability-topbar__long">Nieuw: Buildroom, het klantportaal waarin je elk onderdeel ziet voordat het gebouwd wordt</span>
+          <span class="availability-topbar__short">Nieuw: Buildroom, mijn klantportaal &rarr;</span>
         </a>
         <a class="availability-topbar__cta js-scroll-trigger" href="#werkwijze">Zo werkt het</a>
       </div>
     </div>
 
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
-      <div class="container">
-        <a class="navbar-brand js-scroll-trigger" href="#page-top">
-          <img src="img/logos/logo-schmoller-hero.svg" alt="Schmoller — Agile Development" class="navbar-logo">
+    <nav class="site-nav" id="mainNav">
+      <div class="wrap site-nav__inner">
+        <a class="site-nav__brand js-scroll-trigger" href="#page-top">
+          <img src="img/logos/logo-schmoller-hero.svg" alt="Schmoller — Agile Development" class="site-nav__logo">
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Menu openen">
-          <span class="navbar-toggler-icon"></span>
+        <button class="site-nav__toggle" type="button" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Menu openen">
+          <span class="site-nav__toggle-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="navbarResponsive">
-          <ul class="navbar-nav text-uppercase ms-auto">
-            <li class="nav-item">
-              <a class="nav-link js-scroll-trigger" href="#aanbod">Aanbod</a>
+        <div class="site-nav__menu" id="navbarResponsive">
+          <ul class="site-nav__list">
+            <li>
+              <a class="site-nav__link js-scroll-trigger" href="#aanbod">Aanbod</a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link js-scroll-trigger" href="#werkwijze">Werkwijze</a>
+            <li>
+              <a class="site-nav__link js-scroll-trigger" href="#werkwijze">Werkwijze</a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link js-scroll-trigger" href="#ervaring">Ervaring</a>
+            <li>
+              <a class="site-nav__link js-scroll-trigger" href="#ervaring">Ervaring</a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
+            <li>
+              <a class="site-nav__link js-scroll-trigger" href="#contact">Contact</a>
             </li>
           </ul>
         </div>
@@ -132,7 +134,7 @@
 
     <!-- Header -->
     <header class="masthead">
-      <div class="container">
+      <div class="wrap">
         <div class="masthead-inner">
           <div class="masthead-content">
             <img src="img/logos/logo-schmoller-hero.svg" alt="Schmoller — Agile Development" class="masthead-logo">
@@ -144,7 +146,7 @@
               <li>Je probeert het uit voordat het live gaat</li>
               <li>Je krijgt ongeveer elke week een kort overzicht</li>
             </ul>
-            <a class="btn btn-primary btn-xl text-uppercase js-scroll-trigger" href="#contact">Vertel wat je wilt laten maken</a>
+            <a class="btn btn--xl js-scroll-trigger" href="#contact">Vertel wat je wilt laten maken</a>
           </div>
           <div class="masthead-photo">
             <div class="masthead-photo-frame">
@@ -161,8 +163,8 @@
 
     <!-- Aanbod -->
     <section id="aanbod" class="services">
-      <div class="container">
-        <h2 class="section-heading text-center">Wat ik voor je bouw</h2>
+      <div class="wrap">
+        <h2 class="section-heading">Wat ik voor je bouw</h2>
         <span class="divider"></span>
         <p class="section-intro">Maatwerksoftware die past bij hoe jouw bedrijf werkt, in plaats van andersom.</p>
         <div class="services-grid">
@@ -187,8 +189,8 @@
 
     <!-- Werkwijze / Buildroom -->
     <section id="werkwijze" class="workflow">
-      <div class="container">
-        <h2 class="section-heading text-center">Zo houd je controle over je software</h2>
+      <div class="wrap">
+        <h2 class="section-heading">Zo houd je controle over je software</h2>
         <span class="divider"></span>
         <p class="section-intro">Elk project loopt via <strong>Buildroom</strong>, mijn klantportaal. Elk onderdeel van je software doorloopt dezelfde vijf stappen, zodat je steeds weet wat er gebeurt en wanneer ik iets van je nodig heb.</p>
         <ol class="steps">
@@ -226,19 +228,19 @@
 
     <!-- Tussen-CTA -->
     <section class="cta-band">
-      <div class="container cta-band__inner">
+      <div class="wrap cta-band__inner">
         <div>
           <h2 class="cta-band__title">Heb je een idee voor software?</h2>
           <p class="cta-band__text">Ook als het nog niet helemaal is uitgedacht. Je hoort van mij hoe ik het zou aanpakken.</p>
         </div>
-        <a class="btn btn-primary btn-lg text-uppercase js-scroll-trigger" href="#contact">Vertel wat je wilt laten maken</a>
+        <a class="btn btn--lg js-scroll-trigger" href="#contact">Vertel wat je wilt laten maken</a>
       </div>
     </section>
 
     <!-- Waarom bij mij -->
     <section id="waarom" class="why">
-      <div class="container">
-        <h2 class="section-heading text-center">Waarom bij mij</h2>
+      <div class="wrap">
+        <h2 class="section-heading">Waarom bij mij</h2>
         <span class="divider"></span>
         <p class="section-intro">Schmoller Agile Development is een betrouwbaar bedrijf uit Enschede, dat veel samenwerkt met andere bedrijven in de regio Twente.</p>
         <div class="services-grid">
@@ -269,8 +271,8 @@
 
     <!-- Ervaring -->
     <section id="ervaring" class="timeline-section">
-      <div class="container">
-        <h2 class="section-heading text-center">Ervaring</h2>
+      <div class="wrap">
+        <h2 class="section-heading">Ervaring</h2>
         <span class="divider"></span>
 
         <!-- Featured: XIP / ThiemeMeulenhoff -->
@@ -388,59 +390,53 @@
 
     <!-- Contact -->
     <section id="contact">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-12 text-center">
-            <h2 class="section-heading">Heb je een idee voor software?</h2>
-            <p class="contact-intro">Vertel wat je wilt laten maken, ook als het nog niet helemaal is uitgedacht. Je hoort van mij hoe ik het zou aanpakken en wat je kunt verwachten.</p>
-          </div>
+      <div class="wrap">
+        <div class="contact-head">
+          <h2 class="section-heading">Heb je een idee voor software?</h2>
+          <p class="contact-intro">Vertel wat je wilt laten maken, ook als het nog niet helemaal is uitgedacht. Je hoort van mij hoe ik het zou aanpakken en wat je kunt verwachten.</p>
         </div>
-        <div class="row">
-          <div class="col-lg-12">
-            <div id="contact-status" class="contact-status" role="status" hidden></div>
-            <!-- Handled by Buildroom (own server), which mails info@schmoller.nl and
-                 redirects back to https://schmoller.nl/?contact=verzonden#contact (or ?contact=fout).
-                 The form only works together with js/contact-form.js. -->
-            <form action="https://buildroom.schmoller.nl/contact_requests" method="POST">
-              <div class="contact-hp" aria-hidden="true">
-                <label for="website">Laat dit veld leeg</label>
-                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
-              </div>
-              <div class="row">
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label class="visually-hidden" for="name">Naam</label>
-                    <input class="form-control" id="name" name="name" type="text" placeholder="Naam *" required="required" autocomplete="name">
-                  </div>
-                  <div class="form-group">
-                    <label class="visually-hidden" for="email">E-mail</label>
-                    <input class="form-control" id="email" name="email" type="email" placeholder="E-mail *" required="required" autocomplete="email">
-                  </div>
-                  <div class="form-group">
-                    <label class="visually-hidden" for="company">Bedrijf</label>
-                    <input class="form-control" id="company" name="company" type="text" placeholder="Bedrijf" autocomplete="organization">
-                  </div>
-                  <div class="form-group">
-                    <label class="visually-hidden" for="phone">Telefoonnummer</label>
-                    <input class="form-control" id="phone" name="phone" type="tel" placeholder="Telefoonnummer (optioneel)" autocomplete="tel">
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label class="visually-hidden" for="message">Wat wil je laten maken?</label>
-                    <textarea class="form-control" id="message" name="message" placeholder="Wat wil je laten maken? *" required="required"></textarea>
-                  </div>
-                </div>
-                <div class="col-lg-12 text-center">
-                  <!-- Hidden by js/contact-form.js -->
-                  <p id="contact-no-script" class="contact-status contact-status--error">Dit formulier werkt alleen met JavaScript. Mail naar info@schmoller.nl of bel 06 13 38 36 56.</p>
-                  <button class="btn btn-primary btn-xl text-uppercase" type="submit">Verstuur</button>
-                  <p class="contact-direct">Liever bellen? <a href="tel:0613383656">06 13 38 36 56</a></p>
-                </div>
-              </div>
-            </form>
+        <div id="contact-status" class="contact-status" role="status" hidden></div>
+        <!-- Handled by Buildroom (own server), which mails info@schmoller.nl and
+             redirects back to https://schmoller.nl/?contact=verzonden#contact (or ?contact=fout).
+             The form only works together with js/contact-form.js. -->
+        <form action="https://buildroom.schmoller.nl/contact_requests" method="POST">
+          <div class="contact-hp" aria-hidden="true">
+            <label for="website">Laat dit veld leeg</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
-        </div>
+          <div class="contact-form__grid">
+            <div>
+              <div class="field">
+                <label class="sr-only" for="name">Naam</label>
+                <input class="field__input" id="name" name="name" type="text" placeholder="Naam *" required="required" autocomplete="name">
+              </div>
+              <div class="field">
+                <label class="sr-only" for="email">E-mail</label>
+                <input class="field__input" id="email" name="email" type="email" placeholder="E-mail *" required="required" autocomplete="email">
+              </div>
+              <div class="field">
+                <label class="sr-only" for="company">Bedrijf</label>
+                <input class="field__input" id="company" name="company" type="text" placeholder="Bedrijf" autocomplete="organization">
+              </div>
+              <div class="field">
+                <label class="sr-only" for="phone">Telefoonnummer</label>
+                <input class="field__input" id="phone" name="phone" type="tel" placeholder="Telefoonnummer (optioneel)" autocomplete="tel">
+              </div>
+            </div>
+            <div>
+              <div class="field">
+                <label class="sr-only" for="message">Wat wil je laten maken?</label>
+                <textarea class="field__input" id="message" name="message" placeholder="Wat wil je laten maken? *" required="required"></textarea>
+              </div>
+            </div>
+            <div class="contact-form__actions">
+              <!-- Hidden by js/contact-form.js -->
+              <p id="contact-no-script" class="contact-status contact-status--error">Dit formulier werkt alleen met JavaScript. Mail naar info@schmoller.nl of bel 06 13 38 36 56.</p>
+              <button class="btn btn--xl" type="submit">Verstuur</button>
+              <p class="contact-direct">Liever bellen? <a href="tel:0613383656">06 13 38 36 56</a></p>
+            </div>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -448,14 +444,14 @@
     </main>
     <!-- Footer -->
     <footer>
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+      <div class="wrap">
+        <div class="site-footer__grid">
+          <div class="site-footer__brand">
             <a href="#page-top" class="footer-logo js-scroll-trigger">
               <img src="img/logos/logo-schmoller-light.svg" alt="Schmoller">
             </a>
           </div>
-          <div class="col-md-4 text-center mb-3 mb-md-0">
+          <div>
             <div class="footer-contact">
               <a href="mailto:info@schmoller.nl">info@schmoller.nl</a><br>
               <a href="tel:0613383656">06 13 38 36 56</a><br>
@@ -463,9 +459,9 @@
               <a href="/algemene-voorwaarden-v1.0.pdf">Algemene Voorwaarden (versie 1.0, 14-03-2024)</a>
             </div>
           </div>
-          <div class="col-md-4 text-center text-md-end">
-            <ul class="list-inline social-buttons">
-              <li class="list-inline-item">
+          <div class="site-footer__social">
+            <ul class="social-buttons">
+              <li>
                 <a href="https://www.linkedin.com/in/niekschmoller/" aria-label="LinkedIn">
                   <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="0.875em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></svg>
                   <span class="social-label">LinkedIn</span>

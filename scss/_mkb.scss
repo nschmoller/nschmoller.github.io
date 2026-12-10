@@ -165,7 +165,7 @@ section.cta-band {
 
 // Four inputs on the left now (was three): keep the textarea level with them
 @media(min-width: 768px) {
-  section#contact .form-group textarea.form-control {
+  textarea.field__input {
     height: 338px;
   }
 }

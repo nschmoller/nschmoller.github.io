@@ -9,19 +9,25 @@ footer {
   background-color: #f1f5f9;
   border-top: 1px solid $border-navy;
   text-align: center;
+}
 
-  span.copyright {
-    font-size: 90%;
-    line-height: 40px;
-    text-transform: none;
-    @include heading-font;
+// Logo, contact and social: stacked on phones, three columns from 768px
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 1rem;
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .site-footer__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 1.5rem;
   }
-  ul.quicklinks {
-    font-size: 90%;
-    line-height: 40px;
-    margin-bottom: 0;
-    text-transform: none;
-    @include heading-font;
+  .site-footer__brand {
+    text-align: left;
+  }
+  .site-footer__social {
+    text-align: right;
   }
 }
 
@@ -50,8 +56,11 @@ footer {
 }
 
 ul.social-buttons {
+  padding-left: 0;
   margin-bottom: 0;
+  list-style: none;
   li {
+    display: inline-block;
     a {
       font-size: 20px;
       line-height: 1;
