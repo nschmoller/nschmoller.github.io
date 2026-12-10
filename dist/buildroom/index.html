@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Maatwerksoftware laten maken en zelf de regie houden: je ziet elk onderdeel vóór de bouw en krijgt ongeveer elke week een overzicht van wat er gedaan is.">
+    <meta name="author" content="Niek Schmoller">
+
+    <meta property="og:title" content="Buildroom: controle over je maatwerksoftware · Schmoller Agile Development">
+    <meta property="og:description" content="Maatwerksoftware laten maken en zelf de regie houden: je ziet elk onderdeel vóór de bouw en krijgt ongeveer elke week een overzicht van wat er gedaan is.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://schmoller.nl/buildroom/">
+    <meta property="og:image" content="https://schmoller.nl/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="Schmoller Agile Development">
+    <meta property="og:locale" content="nl_NL">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Buildroom: controle over je maatwerksoftware · Schmoller Agile Development">
+    <meta name="twitter:description" content="Maatwerksoftware laten maken en zelf de regie houden: je ziet elk onderdeel vóór de bouw en krijgt ongeveer elke week een overzicht van wat er gedaan is.">
+
+    <title>Buildroom: controle over je maatwerksoftware · Schmoller Agile Development</title>
+    <link rel="canonical" href="https://schmoller.nl/buildroom/">
+    <link rel="alternate" hreflang="nl" href="https://schmoller.nl/buildroom/">
+    <link rel="alternate" hreflang="en" href="https://schmoller.nl/en/buildroom/">
+    <link rel="alternate" hreflang="x-default" href="https://schmoller.nl/buildroom/">
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (scss/_fonts.scss); headings use Montserrat -->
+    <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://schmoller.nl/buildroom/#webpage",
+          "url": "https://schmoller.nl/buildroom/",
+          "name": "Buildroom: controle over je maatwerksoftware",
+          "description": "Maatwerksoftware laten maken en zelf de regie houden: je ziet elk onderdeel vóór de bouw en krijgt ongeveer elke week een overzicht van wat er gedaan is.",
+          "inLanguage": "nl",
+          "isPartOf": { "@id": "https://schmoller.nl/#website" },
+          "about": { "@id": "https://schmoller.nl/#business" },
+          "breadcrumb": { "@id": "https://schmoller.nl/buildroom/#breadcrumb" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://schmoller.nl/buildroom/#breadcrumb",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Schmoller Agile Development", "item": "https://schmoller.nl/" },
+            { "@type": "ListItem", "position": 2, "name": "Buildroom", "item": "https://schmoller.nl/buildroom/" }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Marks JS as available before first paint, so the mobile menu starts folded -->
+    <script>document.documentElement.classList.add('js')</script>
+
+    <script type="module" crossorigin src="/assets/agency-DhBNhcsd.js"></script>
+    <script type="module" crossorigin src="/assets/buildroom-B5lcX_Ab.js"></script>
+    <style>@font-face{font-family:Montserrat;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/montserrat-latin.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Inter;font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/inter-latin.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Montserrat Fallback;font-weight:100 500;src:local(Arial),local(ArialMT);size-adjust:112.3%;ascent-override:86.2%;descent-override:22.4%;line-gap-override:0%;unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Montserrat Fallback;font-weight:600 900;src:local(Arial Bold),local(Arial-BoldMT);size-adjust:110.8%;ascent-override:87.4%;descent-override:22.7%;line-gap-override:0%;unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Inter Fallback;font-weight:100 500;src:local(Arial),local(ArialMT);size-adjust:106.6%;ascent-override:90.9%;descent-override:22.7%;line-gap-override:0%;unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Inter Fallback;font-weight:600 900;src:local(Arial Bold),local(Arial-BoldMT);size-adjust:101.2%;ascent-override:95.7%;descent-override:23.9%;line-gap-override:0%;unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}*,:before,:after{box-sizing:border-box}@media (prefers-reduced-motion:no-preference){:root{scroll-behavior:smooth}}body{color:#212529;-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:#0000;background-color:#fff;margin:0;font-size:1rem;font-weight:400;line-height:1.5}h1,h2,h3,h4,h5,h6{margin-top:0;margin-bottom:.5rem;line-height:1.2}p{margin-top:0;margin-bottom:1rem}ol,ul{margin-top:0;margin-bottom:1rem;padding-left:2rem}strong{font-weight:bolder}a{text-decoration:underline}img,svg{vertical-align:middle}label{display:inline-block}button{border-radius:0}button:focus:not(:focus-visible){outline:0}input,button,textarea{font-family:inherit;font-size:inherit;line-height:inherit;margin:0}button{text-transform:none}button,[type=submit]{-webkit-appearance:button}button:not(:disabled),[type=submit]:not(:disabled){cursor:pointer}::-moz-focus-inner{border-style:none;padding:0}textarea{resize:vertical}[hidden]{display:none!important}.wrap{width:100%;margin-left:auto;margin-right:auto;padding-left:.75rem;padding-right:.75rem}@media (width>=576px){.wrap{max-width:540px}}@media (width>=768px){.wrap{max-width:720px}}@media (width>=992px){.wrap{max-width:960px}}@media (width>=1200px){.wrap{max-width:1140px}}@media (width>=1400px){.wrap{max-width:1320px}}.sr-only{clip:rect(0, 0, 0, 0)!important;white-space:nowrap!important;border:0!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;position:absolute!important;overflow:hidden!important}body{font-family:Inter,Inter Fallback,Helvetica Neue,Helvetica,Arial,sans-serif;position:relative;overflow-x:hidden}p{line-height:1.75}picture{display:contents}.icon{vertical-align:-.125em;display:inline-block;overflow:visible}a{color:#22c55e}a:hover{color:#1a9a49}h1,h2,h3,h4,h5,h6{font-family:Montserrat,Montserrat Fallback,Helvetica Neue,Helvetica,Arial,sans-serif;font-weight:700}section{padding:100px 0}section h2.section-heading{text-align:center;margin-top:0;margin-bottom:15px;font-size:40px}@media (width>=768px){section{padding:150px 0}}.btn{color:#fff;text-align:center;text-transform:uppercase;vertical-align:middle;cursor:pointer;-webkit-user-select:none;user-select:none;background:linear-gradient(135deg,#22c55e 0%,#4ade80 30%,#22c55e 65%,#1ca24d 100%);border:none;border-radius:.375rem;padding:.375rem .75rem;font-family:Montserrat,Montserrat Fallback,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:1rem;font-weight:700;line-height:1.5;text-decoration:none;transition:color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;display:inline-block;box-shadow:0 4px 20px #22c55e59}.btn:active,.btn:focus,.btn:hover{color:#fff;background:linear-gradient(135deg,#22c55e 0%,#4ade80 25%,#22c55e 55%,#199145 100%);box-shadow:0 6px 28px #22c55e80}.btn:active,.btn:focus{outline:0;box-shadow:0 0 0 .2rem #22c55e80}@media (prefers-reduced-motion:reduce){.btn{transition:none}}.btn--lg{border-radius:.5rem;padding:.5rem 1rem;font-size:1.25rem}.btn--xl{padding:20px 40px;font-size:18px}::selection{text-shadow:none;background:#22c55e}img::selection{background:0 0}img::selection{background:0 0}.availability-topbar{z-index:1040;color:#0b1220;background:#22c55e;border-bottom:1px solid #0b122026;font-size:.9rem;position:fixed;top:0;left:0;right:0}.availability-topbar__inner{justify-content:space-between;align-items:center;gap:12px;min-height:50px;padding-top:8px;padding-bottom:8px;display:flex}.availability-topbar__text{letter-spacing:.02em;font-weight:600}.availability-topbar__cta{color:#fff;letter-spacing:.03em;background:#0b1220;border-radius:999px;justify-content:center;align-items:center;padding:6px 14px;font-family:Montserrat,Montserrat Fallback,Helvetica Neue,Helvetica,Arial,sans-serif;font-weight:700;text-decoration:none;display:inline-flex}.availability-topbar__cta:hover,.availability-topbar__cta:focus{color:#fff;background:#102038;text-decoration:none}.availability-topbar__long{display:none}@media (width>=768px){.availability-topbar__long{display:inline}.availability-topbar__short{display:none}}@media (width<=479px){.availability-topbar__cta{display:none}}body{padding-top:50px}.site-nav{z-index:1030;background-color:#0b1220;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:.5rem 0;display:flex;position:fixed;top:50px;left:0;right:0}.site-nav__inner{flex-wrap:inherit;justify-content:space-between;align-items:center;display:flex}.site-nav__brand{color:#22c55e;white-space:nowrap;letter-spacing:.05em;align-items:center;margin-right:1rem;padding-top:.3125rem;padding-bottom:.3125rem;font-family:Montserrat,Montserrat Fallback,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:1.25rem;font-weight:600;text-decoration:none;display:flex}.site-nav__brand:active,.site-nav__brand:focus,.site-nav__brand:hover{color:#1a9a49}.site-nav__logo{opacity:0;width:auto;height:52px;transition:opacity .35s,transform .35s;transform:translateY(6px)scale(.9)}.site-nav--shrink .site-nav__logo{opacity:1;transform:translateY(0)scale(1)}.site-nav__toggle{text-transform:uppercase;color:#fff;background-color:#22c55e;border:0;border-radius:.375rem;padding:13px;font-family:Montserrat,Montserrat Fallback,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:12px;line-height:1;transition:box-shadow .15s ease-in-out}.site-nav__toggle:focus{outline:0;box-shadow:0 0 0 .25rem}.site-nav__toggle-icon{vertical-align:middle;background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");background-position:50%;background-repeat:no-repeat;background-size:100%;width:1.5em;height:1.5em;display:inline-block}.site-nav__menu{flex-grow:1;flex-basis:100%;align-items:center}.js .site-nav__menu{visibility:hidden;grid-template-rows:0fr;transition:grid-template-rows .35s,visibility 0s linear .35s;display:grid}.js .site-nav__menu.is-open{visibility:visible;grid-template-rows:1fr;transition:grid-template-rows .35s,visibility linear}@media (prefers-reduced-motion:reduce){.js .site-nav__menu,.js .site-nav__menu.is-open{transition:none}}.site-nav__list{text-transform:uppercase;flex-direction:column;min-height:0;margin-bottom:0;padding-left:0;list-style:none;display:flex;overflow:hidden}.site-nav__link{letter-spacing:1px;color:#fff;padding:.75em 0;font-family:Montserrat,Montserrat Fallback,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:90%;font-weight:400;text-decoration:none;transition:color .15s ease-in-out;display:block}.site-nav__link.active,.site-nav__link:hover{color:#22c55e}html:not(.js) .site-nav__toggle{display:none}html:not(.js) .site-nav{background-color:#0b1220}@media (width<=991.98px){html:not(.js) .site-nav{position:relative;top:0}}@media (width>=992px){.site-nav{background-color:#0000;border:none;flex-wrap:nowrap;justify-content:flex-start;padding-top:25px;padding-bottom:25px;transition:padding-top .3s,padding-bottom .3s}.site-nav__brand{font-size:1.75em;transition:all .3s}.site-nav__toggle{display:none}.site-nav__menu,.js .site-nav__menu{visibility:visible;flex-basis:auto;transition:none;display:flex}.site-nav__list{flex-direction:row;margin-left:auto;overflow:visible}.site-nav__link{padding:1.1em 1em}.site-nav--shrink{background-color:#0b1220;padding-top:0;padding-bottom:0}.site-nav--shrink .site-nav__brand{padding:8px 0;font-size:1.25em}}.site-nav__link--product{align-items:center;gap:.5em;display:flex}.site-nav__mark{flex:none}@media (width<=991.98px){.site-nav__item--product{border-top:1px solid #ffffff26;margin-top:.5rem;padding-top:.5rem}}@media (width>=992px){.site-nav__item--product{align-items:center;margin-left:.75rem;padding-left:.75rem;display:flex}.site-nav__item--product:before{content:"";background:#ffffff40;width:1px;height:1.5rem;margin-right:.75rem}}@media (width<=991.98px){.site-nav__logo{opacity:1;transform:none}}body.page-buildroom{padding-top:0}body.page-buildroom .site-nav{top:0}body.page-buildroom .site-nav__logo{opacity:1;transform:none}.site-nav__link--login{color:#4ade80;font-weight:600}.site-nav__lang{gap:1em;display:flex}.site-nav__link.site-nav__lang-link{color:#fff9}.site-nav__link.site-nav__lang-link[aria-current=true]{color:#fff;font-weight:600}.site-nav__link.site-nav__lang-link:hover{color:#22c55e}@media (width>=992px){.site-nav__lang{gap:0}.page-buildroom .site-nav__link.site-nav__lang-link{padding-left:.35em;padding-right:.35em}.page-buildroom .site-nav__list{align-items:center}.site-nav__link.site-nav__link--login{border:1px solid #22c55e99;border-radius:999px;margin-left:.5em;padding:.45em 1.1em}.site-nav__link.site-nav__link--login:hover{color:#0b1220;background:#22c55e}}@media (width>=992px) and (width<=1199.98px){.page-buildroom .site-nav__link{padding-left:.7em;padding-right:.7em}}.br-visually-hidden{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}.br-hero{color:#e5e7eb;background:radial-gradient(at 18% 16%,#1d3a5f47 0%,#1328461a 58%,#0000 100%),radial-gradient(at 88% 84%,#1d355938 0%,#14274112 62%,#0000 100%),linear-gradient(135deg,#102038 0%,#0b1220 100%);padding:112px 0 72px;position:relative;overflow:hidden}@media (width>=992px){.br-hero{padding:168px 0 120px}}.br-hero__inner{align-items:center;gap:48px;display:grid}@media (width>=992px){.br-hero__inner{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px}}.br-eyebrow{color:#1d4e89;letter-spacing:.02em;background:#fff;border-radius:999px;align-items:center;gap:8px;margin-bottom:18px;padding:5px 14px 5px 6px;font-family:Montserrat,Montserrat Fallback,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:14px;font-weight:700;display:inline-flex}.br-eyebrow__mark{color:#1d4e89;flex:none;width:1.5rem;height:1.5rem}.br-hero__title{color:#fff;margin-bottom:20px;font-size:32px}@media (width>=768px){.br-hero__title{font-size:48px}}.br-hero__lead{color:#e5e7eb;max-width:600px;margin-bottom:32px;font-size:17px}@media (width>=768px){.br-hero__lead{font-size:19px}}.br-hero__actions{flex-wrap:wrap;align-items:center;gap:16px 28px;display:flex}.br-hero__company{color:#e5e7ebb3;max-width:220px;margin:0;font-size:14px;line-height:1.5}.example-frame{--br-gray-900:#101828;--br-gray-700:#344054;--br-gray-500:#5d6676;--br-gray-400:#858e9c;--br-gray-300:#c9cfd8;--br-gray-200:#e3e6ea;--br-gray-100:#eef0f3;--br-accent:#1d4e89;--br-accent-tint:#eaf1fa;--br-step--1:clamp(.8rem, .78rem + .1vw, .85rem);--br-step-0:clamp(.95rem, .92rem + .15vw, 1rem);--br-step-1:clamp(1.1rem, 1.04rem + .3vw, 1.25rem);--br-shadow-md:0 .5rem 1.5rem -.5rem #10182826;border:1px solid var(--br-gray-200);background:var(--br-gray-100);min-width:0;box-shadow:var(--br-shadow-md);color:var(--br-gray-700);font-family:Inter,Inter Fallback,system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;font-size:var(--br-step-0);text-align:left;border-radius:1rem;padding:0 .75rem .75rem;line-height:1.6;display:grid}.example-frame p{margin:0;line-height:1.6}.example-frame .example-frame__bar{color:var(--br-gray-500);font-size:var(--br-step--1);white-space:nowrap;align-items:center;gap:.5rem;padding:.5rem .25rem;display:flex;overflow:hidden}.example-frame .example-frame__bar strong{color:var(--br-gray-900)}.example-frame .example-frame__mark{width:1.25rem;height:1.25rem;color:var(--br-accent);flex:none}.example-frame .example{border:1px solid var(--br-gray-200);pointer-events:none;-webkit-user-select:none;user-select:none;background:#fff;border-radius:.625rem;align-content:start;gap:.75rem;padding:1.5rem;display:grid}.example-frame .card__eyebrow{color:var(--br-gray-500);font-size:var(--br-step--1);font-weight:600}.example-frame .card__header{flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem .75rem;display:flex}.example-frame .card__title{color:var(--br-gray-900);font-size:var(--br-step-1);font-weight:600;line-height:1.2}.example-frame .card__meta{color:var(--br-gray-500);font-size:var(--br-step--1)}.example-frame .story{overflow-wrap:break-word;gap:.75rem;max-width:70ch;display:grid}.example-frame .badge{background:var(--br-gray-100);max-width:100%;color:var(--br-gray-700);font-size:var(--br-step--1);overflow-wrap:anywhere;border-radius:100vmax;justify-self:start;align-items:center;gap:.25rem;padding:.125rem .75rem;font-weight:600;line-height:1.6;display:inline-flex}.example-frame .badge--attention{color:#8a4b08;background:#fdf1dc}.example-frame .badge--success{color:#1e6b3a;background:#e3f3e8}.example-frame .badge--info{background:var(--br-accent-tint);color:var(--br-accent)}.example-frame .badge--outline{border:1px solid var(--br-gray-300);color:var(--br-gray-500);background:0 0}.example-frame .plan-list{gap:.5rem;margin:0;padding:0;list-style:none;display:grid}.example-frame .plan-item{border:1px solid var(--br-gray-200);background:#fff;border-radius:.625rem;grid-template-columns:2rem minmax(0,1fr);align-items:start;gap:.5rem .75rem;padding:.75rem;display:grid}.example-frame .plan-item__number{color:var(--br-gray-500);font-variant-numeric:tabular-nums;text-align:right;font-weight:600}.example-frame .plan-item__body{overflow-wrap:break-word;gap:.25rem;display:grid}.example-frame .plan-item__title{color:var(--br-gray-900);font-size:var(--br-step-0);font-weight:600}.example-frame .plan-item__status{flex-wrap:wrap;grid-column:2;align-items:center;gap:.5rem;display:flex}@media (width>=40rem){.example-frame .plan-item{grid-template-columns:2rem minmax(0,1fr) auto;align-items:center}.example-frame .plan-item__status{grid-column:3}}.example-frame .button-row{flex-wrap:wrap;align-items:center;gap:.75rem;display:flex}.example-frame .button{border:1px solid var(--br-accent);background:var(--br-accent);color:#fff;border-radius:.375rem;justify-content:center;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1.5rem;font-weight:600;line-height:1.2;display:inline-flex}.example-frame .button--secondary{border-color:var(--br-gray-400);color:var(--br-gray-900);background:#fff}.example-frame .field{align-content:start;gap:.25rem;margin:0;display:grid}.example-frame .field__label{color:var(--br-gray-900);font-weight:600}.example-frame .textarea{border:1px solid var(--br-gray-400);width:100%;min-height:4.5rem;color:var(--br-gray-900);font:inherit;resize:none;background:#fff;border-radius:.375rem;padding:.5rem .75rem}.example-frame .meter{border:1px solid var(--br-gray-400);background:var(--br-gray-100);width:100%;height:.75rem;color:var(--br-accent);appearance:none;border-radius:100vmax;display:block;overflow:hidden}.example-frame .meter::-webkit-progress-bar{background:var(--br-gray-100)}.example-frame .meter::-webkit-progress-value{background:var(--br-accent)}.example-frame .meter::-moz-progress-bar{background:var(--br-accent)}.example-frame .example__screens{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;display:grid}.example-frame .example__screen{aspect-ratio:4/3;border:1px solid var(--br-gray-200);background:var(--br-gray-100);border-radius:.375rem;width:100%;height:auto;display:block}.example-frame>.example{box-shadow:none}.example-frame.example-frame--labelled{background:#eaf1fa;border:0;gap:.75rem;padding:.75rem;box-shadow:0 24px 60px -20px #0000008c}.example-frame.example-frame--labelled>.example{box-shadow:var(--br-shadow-md)}@media (width>=40rem){.example-frame.example-frame--labelled{padding:1rem}}.example-frame .example-frame__label{color:var(--br-accent);font-size:var(--br-step--1);background:#fff;border-radius:100vmax;justify-self:start;align-items:center;gap:.5rem;padding:.25rem .75rem .25rem .25rem;font-weight:600;display:inline-flex}section.br-steps-section{background:#fff}.br-step-list{gap:3rem;margin:0;padding:0;list-style:none;display:grid}@media (width>=64rem){.br-step-list{gap:5rem}}.br-step{align-items:center;gap:1.5rem;display:grid}@media (width>=64rem){.br-step{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:3rem}}.br-step__body{grid-template-columns:2.75rem minmax(0,1fr);align-content:start;gap:.5rem 1rem;display:grid}.br-step__body>p{color:#4b5563;grid-column:1/-1;margin:0;font-size:16px}@media (width>=40rem){.br-step__body>p{grid-column:2}.br-step__body>.br-step__number{grid-row:span 2;align-self:start}}.br-step__number{color:#22c55e;background:#0b1220;border-radius:50%;align-self:center;place-items:center;width:2.75rem;height:2.75rem;font-family:Montserrat,Montserrat Fallback,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:18px;font-weight:700;display:grid}.br-step__title{color:#0b1220;align-self:center;margin:0;font-size:21px}@media (width>=768px){.br-step__title{font-size:24px}}section.br-compare-section{background:#f8fafc;padding-bottom:72px}.br-compare{border-collapse:collapse;width:100%;max-width:960px;margin:0 auto;font-size:16px}.br-compare thead{clip:rect(0, 0, 0, 0);width:1px;height:1px;position:absolute;overflow:hidden}.br-compare tbody{gap:16px;display:grid}.br-compare tr{background:#fff;border:1px solid #dbe3ef;border-radius:12px;gap:10px;padding:18px 20px;display:grid}.br-compare th[scope=row]{text-align:left;color:#0b1220;font-family:Montserrat,Montserrat Fallback,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:17px}.br-compare td{color:#4b5563;gap:2px;line-height:1.55;display:grid}.br-compare td:before{content:attr(data-label);letter-spacing:.05em;text-transform:uppercase;color:#64748b;font-family:Montserrat,Montserrat Fallback,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:12px;font-weight:600}.br-compare td.br-compare__ours{color:#0b1220;background:#22c55e14;border-left:3px solid #22c55e;border-radius:6px;padding:10px 12px;font-weight:600}.br-compare td.br-compare__ours:before{color:#15803d}@media (width>=768px){.br-compare{border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #dbe3ef;border-radius:12px;display:table;overflow:hidden}.br-compare thead{clip:auto;width:auto;height:auto;display:table-header-group;position:static;overflow:visible}.br-compare tbody{display:table-row-group}.br-compare tr{border:0;border-radius:0;padding:0;display:table-row}.br-compare th,.br-compare td{text-align:left;vertical-align:top;border-bottom:1px solid #dbe3ef;padding:18px 24px;display:table-cell}.br-compare tbody tr:last-child th,.br-compare tbody tr:last-child td{border-bottom:0}.br-compare thead th{letter-spacing:.04em;text-transform:uppercase;color:#64748b;background:#f8fafc;font-family:Montserrat,Montserrat Fallback,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:14px}.br-compare thead th.br-compare__ours{color:#15803d;background:#22c55e1a}.br-compare th[scope=row]{width:26%;font-size:16px}.br-compare td:before{content:none}.br-compare td.br-compare__ours{background:#22c55e0f;border-left:0;border-radius:0;padding:18px 24px}}section.br-ai-section{color:#e5e7eb;background:radial-gradient(at 18% 16%,#1d3a5f47 0%,#1328461a 58%,#0000 100%),linear-gradient(135deg,#102038 0%,#0b1220 100%);padding:64px 0}@media (width>=992px){section.br-ai-section{padding:80px 0}}.br-ai{max-width:820px}.br-ai__title{color:#fff;margin-bottom:14px;font-size:24px}@media (width>=768px){.br-ai__title{font-size:32px}}.br-ai__title:after{content:"";background:#22c55e;border-radius:2px;width:48px;height:3px;margin-top:16px;display:block}.br-ai__text{color:#e5e7eb;margin:0;font-size:17px}section.br-closing-section{background:#fff;padding:72px 0 80px}.br-cta{color:#fff;background:#1d4e89;border-radius:1rem;justify-items:start;gap:1rem;padding:3rem 2rem;display:grid}@media (width<=575px){.br-cta{padding:2rem 1.5rem}}.br-cta__title{color:#fff;max-width:24ch;margin:0;font-size:28px}@media (width>=768px){.br-cta__title{font-size:34px}}.br-cta__text{color:#ffffffe6;max-width:52ch;margin:0;font-size:17px}.br-cta__button{color:#1d4e89;background:#fff;border:1px solid #fff;border-radius:.375rem;justify-content:center;align-items:center;min-height:2.75rem;margin-top:.5rem;padding:.5rem 1.5rem;font-weight:600;line-height:1.2;text-decoration:none;transition:background-color .15s cubic-bezier(.2,.8,.2,1);display:inline-flex}.br-cta__button:hover,.br-cta__button:focus-visible{color:#163b68;background:#eaf1fa;border-color:#eaf1fa}.br-cta__button:focus-visible{outline-offset:2px;outline:2px solid #fff}.site-footer{color:#334155;background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:72px 0 28px}.site-footer__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 24px;display:grid}@media (width>=992px){.site-footer__grid{grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:40px}}.site-footer__brand{grid-column:1/-1}@media (width>=992px){.site-footer__brand{grid-column:auto}}.site-footer__logo{display:inline-block}.site-footer__logo img{width:auto;height:56px;margin-left:-21px;display:block}.site-footer__blurb{color:#475569;max-width:32ch;margin:16px 0 20px;font-size:15px;line-height:1.6}.site-footer__social{color:#fff;background:#0b1220;border-radius:10px;justify-content:center;align-items:center;width:44px;height:44px;font-size:18px;transition:background-color .2s,color .2s;display:inline-flex}.site-footer__social:hover,.site-footer__social:focus-visible{color:#0b1220;background:#22c55e}.site-footer__heading{letter-spacing:.06em;text-transform:uppercase;color:#0b1220;margin:0 0 14px;font-family:Montserrat,Montserrat Fallback,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:13px;font-weight:700}.site-footer__list{margin:0;padding:0;font-size:15px;list-style:none}.site-footer__list li{align-items:center;min-height:32px;display:flex}.site-footer__list a{color:#334155;text-decoration:none}.site-footer__list a:hover,.site-footer__list a:focus-visible{color:#15803d;text-decoration:underline}.site-footer__bottom{color:#64748b;border-top:1px solid #e2e8f0;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;margin-top:48px;padding-top:24px;font-size:13px;display:flex}.site-footer__bottom a{color:#64748b;align-items:center;min-height:24px;text-decoration:none;display:inline-flex}.site-footer__bottom a:hover,.site-footer__bottom a:focus-visible{color:#15803d;text-decoration:underline}.site-footer__bottom-links{flex-wrap:wrap;gap:8px 20px;display:flex}
+</style>
+</head>
+
+  <body id="page-top" class="page-buildroom">
+
+    <!-- Navigation -->
+    <nav class="site-nav" id="mainNav">
+      <div class="wrap site-nav__inner">
+        <a class="site-nav__brand" href="/">
+          <img src="/assets/logo-schmoller-hero-DK-ztGEj.svg" alt="Schmoller — Agile Development" class="site-nav__logo" width="550" height="190">
+        </a>
+        <button class="site-nav__toggle" type="button" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Menu openen">
+          <span class="site-nav__toggle-icon"></span>
+        </button>
+        <div class="site-nav__menu" id="navbarResponsive">
+          <ul class="site-nav__list">
+            <li>
+              <a class="site-nav__link" href="/#aanbod">Aanbod</a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="/#werkwijze">Werkwijze</a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="/#ervaring">Ervaring</a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="/#contact">Contact</a>
+            </li>
+            <li class="site-nav__item--product">
+              <a class="site-nav__link site-nav__link--product active" href="/buildroom/" aria-current="page"><svg class="site-nav__mark" viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2" y="2" width="28" height="28" rx="7" fill="#1d4e89"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="#fff"/><rect x="17" y="9" width="6" height="6" rx="1.5" fill="#fff"/><rect x="9" y="17" width="6" height="6" rx="1.5" fill="#fff"/><rect x="17" y="17" width="6" height="6" rx="1.5" fill="#fff" fill-opacity="0.5"/></svg>Buildroom</a>
+            </li>
+            <li class="site-nav__lang">
+              <a class="site-nav__link site-nav__lang-link" href="/buildroom/" hreflang="nl" lang="nl" aria-current="true">NL</a>
+              <a class="site-nav__link site-nav__lang-link" href="/en/buildroom/" hreflang="en" lang="en">EN</a>
+            </li>
+            <li>
+              <a class="site-nav__link site-nav__link--login" href="https://buildroom.schmoller.nl/session/new">Inloggen</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="br">
+
+    <!-- Hero -->
+    <header class="br-hero" aria-labelledby="hero-heading">
+      <div class="wrap br-hero__inner">
+        <div class="br-hero__text">
+          <p class="br-eyebrow">
+            <svg class="br-eyebrow__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="white"/><rect x="17" y="9" width="6" height="6" rx="1.5" fill="white"/><rect x="9" y="17" width="6" height="6" rx="1.5" fill="white"/><rect x="17" y="17" width="6" height="6" rx="1.5" fill="white" fill-opacity="0.5"/></svg>
+            Buildroom
+          </p>
+          <h1 class="br-hero__title" id="hero-heading">Controle over je maatwerksoftware</h1>
+          <p class="br-hero__lead">Als je software laat maken, wil je weten waar je geld naartoe gaat en of er gebouwd wordt wat je bedoelt. Met Buildroom zie je elk onderdeel voordat het gebouwd wordt, zodat een misverstand boven tafel komt terwijl het nog makkelijk te herstellen is.</p>
+          <div class="br-hero__actions">
+            <a class="btn btn--xl" href="/#contact">Neem contact op</a>
+            <p class="br-hero__company">Buildroom is een product van Schmoller Agile Development</p>
+          </div>
+        </div>
+
+        <!-- Example screens below are decoration (aria-hidden + inert), styled as Buildroom itself -->
+        <div class="example-frame example-frame--labelled">
+          <span class="example-frame__label" aria-hidden="true">
+            <svg class="example-frame__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="white"/><rect x="17" y="9" width="6" height="6" rx="1.5" fill="white"/><rect x="9" y="17" width="6" height="6" rx="1.5" fill="white"/><rect x="17" y="17" width="6" height="6" rx="1.5" fill="white" fill-opacity="0.5"/></svg>Voorbeeld uit Buildroom
+          </span>
+          <div class="example" aria-hidden="true" inert>
+            <p class="card__eyebrow">Voorstel · Onderdeel 3</p>
+            <p class="card__title">Online zeillessen boeken</p>
+            <div class="story">
+              <p>Cursisten kiezen een les, zien de vrije plekken en betalen in één keer. Jij krijgt een e-mail bij elke boeking en kunt een les verzetten als het weer omslaat.</p>
+            </div>
+            <div class="example__screens">
+              <img src="/assets/harbour-home-nl-DkhiyuZ3.webp" alt="" width="960" height="720" class="example__screen">
+              <img src="/assets/harbour-booking-nl-CWoDMJUy.webp" alt="" width="960" height="720" class="example__screen">
+            </div>
+            <div class="button-row">
+              <span class="button">Ziet er goed uit</span>
+              <span class="button button--secondary">Ik heb opmerkingen</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Zo werkt het -->
+    <section class="br-steps-section" aria-labelledby="how-heading">
+      <div class="wrap">
+        <h2 class="section-heading" id="how-heading">Zo werkt het voor jou</h2>
+        <span class="divider"></span>
+        <p class="section-intro">Elk onderdeel van je software doorloopt dezelfde vijf stappen. Zo weet je steeds wat er gebeurt en wanneer we iets van je nodig hebben.</p>
+
+        <ol class="br-step-list">
+
+          <!-- 1. Plan -->
+          <li class="br-step">
+            <div class="br-step__body">
+              <span class="br-step__number" aria-hidden="true">1</span>
+              <h3 class="br-step__title">We maken samen een plan</h3>
+              <p>We bespreken wat je software moet kunnen en verdelen dat in onderdelen die we een voor een bouwen. Het plan staat in Buildroom, waar je ook ziet hoe ver elk onderdeel is.</p>
+            </div>
+            <div class="example-frame">
+              <div class="example-frame__bar" aria-hidden="true">
+                <svg class="example-frame__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="white"/><rect x="17" y="9" width="6" height="6" rx="1.5" fill="white"/><rect x="9" y="17" width="6" height="6" rx="1.5" fill="white"/><rect x="17" y="17" width="6" height="6" rx="1.5" fill="white" fill-opacity="0.5"/></svg>
+                <strong>Buildroom</strong>
+                <span>· Zeilschool Harbour</span>
+              </div>
+              <div class="example" aria-hidden="true" inert>
+                <ol class="plan-list">
+                  <li class="plan-item">
+                    <span class="plan-item__number">1</span>
+                    <div class="plan-item__body"><p class="plan-item__title">Lesrooster</p></div>
+                    <div class="plan-item__status"><span class="badge badge--success">Afgerond</span></div>
+                  </li>
+                  <li class="plan-item">
+                    <span class="plan-item__number">2</span>
+                    <div class="plan-item__body"><p class="plan-item__title">Cursistenaccounts</p></div>
+                    <div class="plan-item__status"><span class="badge badge--info">Klaar om te proberen</span></div>
+                  </li>
+                  <li class="plan-item">
+                    <span class="plan-item__number">3</span>
+                    <div class="plan-item__body"><p class="plan-item__title">Online boeken</p></div>
+                    <div class="plan-item__status"><span class="badge badge--attention">Wacht op je feedback</span></div>
+                  </li>
+                  <li class="plan-item">
+                    <span class="plan-item__number">4</span>
+                    <div class="plan-item__body"><p class="plan-item__title">Betalingen</p></div>
+                    <div class="plan-item__status"><span class="badge">In ontwikkeling</span></div>
+                  </li>
+                  <li class="plan-item">
+                    <span class="plan-item__number">5</span>
+                    <div class="plan-item__body"><p class="plan-item__title">Weerswaarschuwingen</p></div>
+                    <div class="plan-item__status"><span class="badge badge--outline">Gepland</span></div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </li>
+
+          <!-- 2. Voorstel -->
+          <li class="br-step">
+            <div class="br-step__body">
+              <span class="br-step__number" aria-hidden="true">2</span>
+              <h3 class="br-step__title">Je ziet elk onderdeel voordat het gebouwd wordt</h3>
+              <p>Voor elk onderdeel krijg je een kort voorstel in gewone taal, met ontwerpen van de schermen. Klopt het, dan keur je het goed. Zo niet, dan schrijf je wat er anders moet en passen we het voorstel aan, wat een stuk goedkoper is dan het later ombouwen.</p>
+            </div>
+            <div class="example-frame">
+              <div class="example-frame__bar" aria-hidden="true">
+                <svg class="example-frame__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="white"/><rect x="17" y="9" width="6" height="6" rx="1.5" fill="white"/><rect x="9" y="17" width="6" height="6" rx="1.5" fill="white"/><rect x="17" y="17" width="6" height="6" rx="1.5" fill="white" fill-opacity="0.5"/></svg>
+                <strong>Buildroom</strong>
+                <span>· Zeilschool Harbour</span>
+              </div>
+              <div class="example" aria-hidden="true" inert>
+                <p class="card__eyebrow">Voorstel · Versie 2</p>
+                <p class="card__title">Online boeken</p>
+                <div class="story"><p>Aangepast na je opmerkingen: cursisten zien nu bij elke les ook het niveau, zodat beginners niet per ongeluk een les voor gevorderden boeken.</p></div>
+                <div class="button-row">
+                  <span class="button">Ziet er goed uit</span>
+                  <span class="button button--secondary">Ik heb opmerkingen</span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 3. Vragen -->
+          <li class="br-step">
+            <div class="br-step__body">
+              <span class="br-step__number" aria-hidden="true">3</span>
+              <h3 class="br-step__title">Vragen krijg je in één keer</h3>
+              <p>Als we iets van je moeten weten, verzamelen we de vragen en sturen we ze in één keer, in plaats van losse mails door de week heen. Je antwoorden blijven bij het onderdeel waar ze over gaan, zodat je later nog kunt teruglezen waarom iets zo gemaakt is.</p>
+            </div>
+            <div class="example-frame">
+              <div class="example-frame__bar" aria-hidden="true">
+                <svg class="example-frame__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="white"/><rect x="17" y="9" width="6" height="6" rx="1.5" fill="white"/><rect x="9" y="17" width="6" height="6" rx="1.5" fill="white"/><rect x="17" y="17" width="6" height="6" rx="1.5" fill="white" fill-opacity="0.5"/></svg>
+                <strong>Buildroom</strong>
+                <span>· Zeilschool Harbour</span>
+              </div>
+              <div class="example form" aria-hidden="true" inert>
+                <p class="card__eyebrow">2 vragen · Online boeken</p>
+                <div class="field">
+                  <label class="field__label" for="landing-example-answer-1">Mag een cursist zelf een les annuleren?</label>
+                  <textarea class="textarea" id="landing-example-answer-1" rows="2" readonly>Ja, tot 24 uur voor de les.</textarea>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="landing-example-answer-2">Moet een volle les een wachtlijst tonen?</label>
+                  <textarea class="textarea" id="landing-example-answer-2" rows="2" readonly></textarea>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 4. Uitproberen -->
+          <li class="br-step">
+            <div class="br-step__body">
+              <span class="br-step__number" aria-hidden="true">4</span>
+              <h3 class="br-step__title">Je probeert het voordat het live gaat</h3>
+              <p>Zodra een onderdeel gebouwd is, kun je het uitproberen in een testversie van je app. Wat je dan opvalt, is meestal nog snel aan te passen.</p>
+            </div>
+            <div class="example-frame">
+              <div class="example-frame__bar" aria-hidden="true">
+                <svg class="example-frame__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="white"/><rect x="17" y="9" width="6" height="6" rx="1.5" fill="white"/><rect x="9" y="17" width="6" height="6" rx="1.5" fill="white"/><rect x="17" y="17" width="6" height="6" rx="1.5" fill="white" fill-opacity="0.5"/></svg>
+                <strong>Buildroom</strong>
+                <span>· Zeilschool Harbour</span>
+              </div>
+              <div class="example" aria-hidden="true" inert>
+                <div class="card__header">
+                  <p class="card__title">Cursistenaccounts</p>
+                  <span class="badge badge--info">Klaar om te proberen</span>
+                </div>
+                <p>Probeer het op test.harboursailing.example</p>
+                <div class="button-row">
+                  <span class="button">Ziet er goed uit</span>
+                  <span class="button button--secondary">Ik heb opmerkingen</span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 5. Overzicht -->
+          <li class="br-step">
+            <div class="br-step__body">
+              <span class="br-step__number" aria-hidden="true">5</span>
+              <h3 class="br-step__title">Ongeveer elke week een overzicht</h3>
+              <p>Je krijgt ongeveer elke week een kort verslag van wat er gedaan is en wat er nog op je wacht. Werken we op uurbasis, dan zie je ook hoeveel uren er gebruikt zijn ten opzichte van je budget. Offertes, contracten en eerdere verslagen staan op dezelfde plek.</p>
+            </div>
+            <div class="example-frame">
+              <div class="example-frame__bar" aria-hidden="true">
+                <svg class="example-frame__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="white"/><rect x="17" y="9" width="6" height="6" rx="1.5" fill="white"/><rect x="9" y="17" width="6" height="6" rx="1.5" fill="white"/><rect x="17" y="17" width="6" height="6" rx="1.5" fill="white" fill-opacity="0.5"/></svg>
+                <strong>Buildroom</strong>
+                <span>· Zeilschool Harbour</span>
+              </div>
+              <div class="example" aria-hidden="true" inert>
+                <div class="card__header">
+                  <p class="card__title">Update 7 · 10 november</p>
+                  <span class="badge badge--attention">2 wachten op jou</span>
+                </div>
+                <p>Deze week: cursistenaccounts zijn klaar om te proberen, en het voorstel voor boeken is aangepast na je opmerkingen.</p>
+                <p class="card__meta">62 van 120 uur gebruikt</p>
+                <progress class="meter" value="62" max="120">62 van 120 uur gebruikt</progress>
+              </div>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- Vergelijking -->
+    <section class="br-compare-section" aria-labelledby="compare-heading">
+      <div class="wrap">
+        <h2 class="section-heading" id="compare-heading">Wat er anders is dan je gewend bent</h2>
+        <span class="divider"></span>
+        <table class="br-compare">
+          <thead>
+            <tr>
+              <th scope="col"><span class="br-visually-hidden">Onderwerp</span></th>
+              <th scope="col">De gebruikelijke manier</th>
+              <th scope="col" class="br-compare__ours">Met Buildroom</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Wat je ziet</th>
+              <td data-label="De gebruikelijke manier">Het resultaat, aan het eind</td>
+              <td data-label="Met Buildroom" class="br-compare__ours">Elk onderdeel, voor en na het bouwen</td>
+            </tr>
+            <tr>
+              <th scope="row">Wanneer fouten opvallen</th>
+              <td data-label="De gebruikelijke manier">Na het bouwen, als ze duur zijn</td>
+              <td data-label="Met Buildroom" class="br-compare__ours">In het voorstel, als ze nog makkelijk te herstellen zijn</td>
+            </tr>
+            <tr>
+              <th scope="row">Horen hoe het gaat</th>
+              <td data-label="De gebruikelijke manier">Als je ernaar vraagt</td>
+              <td data-label="Met Buildroom" class="br-compare__ours">Ongeveer elke week een helder overzicht</td>
+            </tr>
+            <tr>
+              <th scope="row">Besluiten</th>
+              <td data-label="De gebruikelijke manier">Verstopt in e-mailwisselingen</td>
+              <td data-label="Met Buildroom" class="br-compare__ours">Vastgelegd bij precies de versie die je zag</td>
+            </tr>
+            <tr>
+              <th scope="row">Snelheid en kosten</th>
+              <td data-label="De gebruikelijke manier">Lange trajecten, veel uren routinewerk</td>
+              <td data-label="Met Buildroom" class="br-compare__ours">Routinewerk gaat sneller met hulp van AI</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- AI -->
+    <section class="br-ai-section" aria-labelledby="ai-heading">
+      <div class="wrap">
+        <div class="br-ai">
+          <h2 class="br-ai__title" id="ai-heading">Sneller door AI, met een ontwikkelaar die alles controleert</h2>
+          <p class="br-ai__text">AI helpt ons je software sneller te bouwen, zodat er minder van je budget naar routinewerk gaat. Omdat AI ook fouten maakt, controleert een ontwikkelaar alles voordat jij het te zien krijgt, en staat die garant voor de beveiliging van je software. De beslissingen over je software neem je zelf.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Afsluitende CTA: a contained Buildroom-navy box, as in the original -->
+    <section class="br-closing-section" aria-labelledby="cta-heading">
+      <div class="wrap">
+        <div class="br-cta">
+          <h2 class="br-cta__title" id="cta-heading">Heb je een idee voor software?</h2>
+          <p class="br-cta__text">Vertel ons wat je wilt laten maken, ook als het nog niet helemaal is uitgedacht. We reageren met hoe we het zouden aanpakken en wat je van ons kunt verwachten.</p>
+          <a class="br-cta__button" href="/#contact">Neem contact op</a>
+        </div>
+      </div>
+    </section>
+
+    </main>
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="site-footer__grid">
+          <div class="site-footer__brand">
+            <a href="/" class="site-footer__logo">
+              <img src="/assets/logo-schmoller-light-CcRPvrbT.svg" alt="Schmoller Agile Development" width="550" height="190">
+            </a>
+            <p class="site-footer__blurb">Maatwerksoftware voor het mkb. Gevestigd in Enschede, actief in heel Nederland.</p>
+            <a class="site-footer__social" href="https://www.linkedin.com/in/niekschmoller/" aria-label="LinkedIn">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="0.875em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></svg>
+            </a>
+          </div>
+          <nav class="site-footer__col" aria-label="Footer">
+            <h2 class="site-footer__heading">Navigatie</h2>
+            <ul class="site-footer__list">
+                <li><a href="/#aanbod">Aanbod</a></li>
+                <li><a href="/#werkwijze">Werkwijze</a></li>
+                <li><a href="/#ervaring">Ervaring</a></li>
+                <li><a href="/#faq">Veelgestelde vragen</a></li>
+                <li><a href="/#contact">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="site-footer__col">
+            <h2 class="site-footer__heading">Contact</h2>
+            <ul class="site-footer__list">
+              <li><a href="mailto:info@schmoller.nl">info@schmoller.nl</a></li>
+              <li><a href="tel:0613383656">06 13 38 36 56</a></li>
+              <li>Enschede, Twente</li>
+            </ul>
+          </div>
+          <div class="site-footer__col">
+            <h2 class="site-footer__heading">Voor klanten</h2>
+            <ul class="site-footer__list">
+              <li><a href="/buildroom/">Over Buildroom</a></li>
+              <li><a href="https://buildroom.schmoller.nl/">Buildroom klantportaal</a></li>
+              <li><a href="/algemene-voorwaarden-v1.0.pdf">Algemene Voorwaarden</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <span>© <span data-year>2026</span> Schmoller Agile Development · KvK 72723696</span>
+          <span class="site-footer__bottom-links">
+            <a href="/algemene-voorwaarden-v1.0.pdf">Algemene Voorwaarden (versie 1.0)</a>
+            <a class="js-scroll-trigger" href="#page-top">Naar boven ↑</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Vite entry -->
+
+  </body>
+
+</html>

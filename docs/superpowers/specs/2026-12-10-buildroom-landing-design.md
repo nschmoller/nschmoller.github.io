@@ -205,6 +205,14 @@ live, or `/nl` and `/en` point at a 404.
 - (Buildroom feature) After its change is live: `curl -I` on `buildroom.schmoller.nl/` (302 →
   login when signed out), `/nl` and `/en` (301 → the new pages).
 
+
+### Results (2026-12-10)
+
+- `npm run build && npm run check:seo`: 62/62 pass.
+- DevTools: 1440px (EN), 1000px (NL, nav on one line, tight), 375px all three pages: no horizontal scroll, logo in mobile header, mobile menu shows the Buildroom group, NL/EN and Log in under the divider; no console errors.
+- JS off (`.js` removed) on `/buildroom/` at 375px: menu open in the flow, nothing overlaps.
+- Lighthouse mobile (preview build): `/`, `/buildroom/`, `/en/buildroom/` all 100 accessibility, best practices, SEO. Trace on `/buildroom/`: LCP 78 ms unthrottled, CLS 0, no render-blocking CSS. Only hint: the 960px screenshots could save ~85 kB with smaller variants (not done).
+
 ## Left to the builder
 
 - Exact file layout of the English page and the shared partial structure (the site has
