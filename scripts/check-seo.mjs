@@ -77,6 +77,9 @@ const checks = [
       if (!txt.startsWith('# Schmoller Agile Development')) return 'llms.txt must start with "# Schmoller Agile Development"';
       if (!txt.includes('info@schmoller.nl')) return 'contact email missing';
       if (!txt.includes(`(${SITE}algemene-voorwaarden/)`)) return 'algemene voorwaarden link missing';
+      const missingUrls = [BUILDROOM_URLS.nl, BUILDROOM_URLS.en].filter((u) => !txt.includes(`(${u})`));
+      if (missingUrls.length) return `llms.txt lacks links to ${missingUrls.join(', ')}`;
+      if (txt.includes('[Buildroom](https://buildroom.schmoller.nl/)')) return 'llms.txt still explains Buildroom via the portal URL';
       // Lighthouse llms-txt audit requires Markdown links
       return /\[[^\]]+\]\(https?:\/\/[^)]+\)/.test(txt) || 'no Markdown links';
     },
@@ -179,7 +182,7 @@ const checks = [
       const f = html.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0];
       if (!f) return 'no <footer class="site-footer">';
       const missing = ['#aanbod', '#werkwijze', '#ervaring', '#faq', '#contact', 'mailto:info@schmoller.nl', 'tel:0613383656',
-        'https://buildroom.schmoller.nl/', '/algemene-voorwaarden/', 'https://www.linkedin.com/in/niekschmoller/', '#page-top']
+        '/buildroom/', 'https://buildroom.schmoller.nl/', '/algemene-voorwaarden/', 'https://www.linkedin.com/in/niekschmoller/', '#page-top']
         .filter((h) => !f.includes(`href="${h}"`));
       if (missing.length) return `footer links missing: ${missing.join(', ')}`;
       if (!/Enschede/.test(f) || !/heel Nederland/.test(f)) return 'footer blurb must name Enschede and heel Nederland';
@@ -338,6 +341,45 @@ const checks = [
       const dutch = ['Aanbod', 'Werkwijze', 'Ervaring', 'Inloggen', 'Menu openen'].filter((w) => nav.includes(w));
       if (dutch.length) return `Dutch in English nav: ${dutch.join(', ')}`;
       return />\s*Log in\s*</.test(nav) || 'no "Log in" in nav';
+    },
+  },
+  {
+    name: 'home-buildroom-links',
+    run: () => {
+      const href = (re) => html.match(re)?.[0].match(/href="([^"]*)"/)?.[1];
+      const links = {
+        'topbar text': href(/<a[^>]*class="availability-topbar__text[^"]*"[^>]*>/),
+        'topbar cta': href(/<a[^>]*class="availability-topbar__cta[^"]*"[^>]*>/),
+        'workflow-more': href(/<p class="workflow-more">\s*<a[^>]*>/),
+        'nav product': href(/<li class="site-nav__item--product">\s*<a[^>]*>/),
+      };
+      const wrong = Object.entries(links).filter(([, h]) => h !== '/buildroom/').map(([k, h]) => `${k}=${h}`);
+      return wrong.length === 0 || `not linking to /buildroom/: ${wrong.join(', ')}`;
+    },
+  },
+  {
+    name: 'buildroom-links-slashed',
+    run: () => {
+      const bad = [];
+      for (const rel of ['index.html', ...BUILDROOM_PAGES]) {
+        for (const m of readPage(rel).matchAll(/href="((?:https:\/\/schmoller\.nl)?\/(?:en\/)?buildroom)"/g)) bad.push(`${rel}: ${m[1]}`);
+      }
+      return bad.length === 0 || `links without trailing slash: ${bad.join(', ')}`;
+    },
+  },
+  {
+    name: 'sitemap-buildroom',
+    run: () => {
+      const xml = readDist('sitemap.xml') ?? '';
+      if (!/xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/.test(xml)) return 'sitemap lacks xmlns:xhtml';
+      const want = [`en=${BUILDROOM_URLS.en}`, `nl=${BUILDROOM_URLS.nl}`, `x-default=${BUILDROOM_URLS.nl}`];
+      for (const url of Object.values(BUILDROOM_URLS)) {
+        const block = [...xml.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0]).find((b) => b.includes(`<loc>${url}</loc>`));
+        if (!block) return `no <url> for ${url}`;
+        const alts = [...block.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\s*\/>/g)].map((m) => `${m[1]}=${m[2]}`).sort();
+        if (JSON.stringify(alts) !== JSON.stringify(want)) return `alternates for ${url}: ${alts.join(', ')}`;
+      }
+      return true;
     },
   },
   { name: 'buildroom-built', run: () => !!readPage('buildroom/index.html') },

@@ -10,7 +10,7 @@
 
 ## Werkwijze
 
-Elk project loopt via [Buildroom](https://buildroom.schmoller.nl/), het klantportaal. Elk onderdeel doorloopt vijf stappen:
+Elk project loopt via [Buildroom](https://schmoller.nl/buildroom/), het klantportaal ([English](https://schmoller.nl/en/buildroom/)). Elk onderdeel doorloopt vijf stappen:
 
 1. Samen een plan: de software wordt verdeeld in onderdelen die een voor een gebouwd worden.
 2. Eerst een voorstel: per onderdeel een kort voorstel in gewone taal, met ontwerpen van de schermen, dat de klant goedkeurt.
@@ -31,5 +31,6 @@ Elk project loopt via [Buildroom](https://buildroom.schmoller.nl/), het klantpor
 - Telefoon: 06 13 38 36 56
 - KvK-nummer: 72723696
 - [Website](https://schmoller.nl/)
+- [Buildroom klantportaal (inloggen)](https://buildroom.schmoller.nl/)
 - [LinkedIn van Niek Schmoller](https://www.linkedin.com/in/niekschmoller/)
 - [Algemene Voorwaarden](https://schmoller.nl/algemene-voorwaarden/)
