@@ -249,11 +249,17 @@ const checks = [
     // In dev, CSS imported from JS only appears after the module runs: a flash of unstyled content.
     name: 'css-linked-in-source-head',
     run: () => {
-      const source = readFileSync(join(import.meta.dirname, '..', 'index.html'), 'utf8');
-      const head = source.split('</head>')[0];
-      if (!/<link[^>]*rel="stylesheet"[^>]*href="\/scss\/agency\.scss"/.test(head)) return 'scss/agency.scss not linked in source <head>';
-      const main = readFileSync(join(import.meta.dirname, '..', 'src', 'main.js'), 'utf8');
-      return !/\.scss/.test(main) || 'src/main.js still imports SCSS';
+      const pages = [
+        ['index.html', 'scss/agency.scss', 'src/main.js'],
+        ['algemene-voorwaarden/index.html', 'scss/av.scss', 'src/legal.js'],
+      ];
+      for (const [page, css, js] of pages) {
+        const head = readFileSync(join(import.meta.dirname, '..', page), 'utf8').split('</head>')[0];
+        if (!head.includes(`rel="stylesheet" href="/${css}"`)) return `${css} not linked in ${page} <head>`;
+        const script = readFileSync(join(import.meta.dirname, '..', js), 'utf8');
+        if (/\.scss/.test(script)) return `${js} still imports SCSS`;
+      }
+      return true;
     },
   },
   {
