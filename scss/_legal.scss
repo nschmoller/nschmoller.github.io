@@ -1,0 +1,222 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Algemene voorwaarden page (/algemene-voorwaarden/), built from content/algemene-voorwaarden.md
+
+$legal-rule: #e2e8f0;
+$legal-muted: #64748b;
+$legal-text: #1e293b;
+
+.av-header {
+  background: linear-gradient(135deg, $navy-dark 0%, $navy-mid 60%, $navy-glow 100%);
+  color: $text-on-dark;
+}
+
+.av-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.av-header__logo img {
+  display: block;
+  width: auto;
+  height: 44px;
+}
+
+.av-header__back {
+  color: $text-on-dark;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  &:hover,
+  &:focus {
+    color: $accent-bright;
+    text-decoration: underline;
+  }
+}
+
+.av-header__back-long {
+  display: none;
+}
+
+@media (min-width: 576px) {
+  .av-header__back-long {
+    display: inline;
+  }
+}
+
+.av-main {
+  padding: 48px 0 80px;
+  color: $legal-text;
+}
+
+@media (min-width: 768px) {
+  .av-main {
+    padding: 72px 0 112px;
+  }
+}
+
+// Comfortable reading width inside the site's .wrap
+.av-wrap {
+  max-width: 760px;
+}
+
+.av-title {
+  margin-bottom: 8px;
+  font-size: 2rem;
+  color: $navy-dark;
+}
+
+@media (min-width: 768px) {
+  .av-title {
+    font-size: 2.75rem;
+  }
+}
+
+.av-meta {
+  margin-bottom: 24px;
+  color: $legal-muted;
+  font-size: 0.95rem;
+  span {
+    white-space: nowrap;
+  }
+}
+
+.av-download {
+  margin-bottom: 32px;
+}
+
+.av-download__btn {
+  padding: 0.6rem 1.25rem;
+  font-size: 0.875rem;
+  &,
+  &:hover,
+  &:focus {
+    color: $white;
+  }
+}
+
+.av-intro {
+  padding-bottom: 32px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid $legal-rule;
+  font-size: 1.05rem;
+  color: #334155;
+}
+
+.av-toc {
+  margin-bottom: 56px;
+  padding: 24px 28px;
+  background: #f8fafc;
+  border: 1px solid $legal-rule;
+  border-radius: 12px;
+}
+
+.av-toc__heading {
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $legal-muted;
+}
+
+.av-toc__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 1;
+  column-gap: 32px;
+  li {
+    break-inside: avoid;
+  }
+  a {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    color: $legal-text;
+    text-decoration: none;
+    &:hover,
+    &:focus {
+      color: $primary-text;
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (min-width: 576px) {
+  .av-toc__list {
+    columns: 2;
+  }
+}
+
+.av-toc__nr {
+  min-width: 1.5em;
+  color: $primary-text;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.av-article {
+  padding: 0;
+  margin-bottom: 40px;
+  scroll-margin-top: 24px;
+}
+
+.av-article__title {
+  margin-bottom: 16px;
+  padding-top: 8px;
+  font-size: 1.35rem;
+  color: $navy-dark;
+}
+
+.av-article__nr {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $primary-text;
+}
+
+.av-clause {
+  scroll-margin-top: 24px;
+  p {
+    margin-bottom: 12px;
+    line-height: 1.7;
+  }
+  &:target {
+    margin-left: -12px;
+    padding-left: 9px;
+    border-left: 3px solid $primary;
+  }
+}
+
+.av-clause__nr {
+  margin-right: 4px;
+  color: $primary-text;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  &:hover,
+  &:focus {
+    text-decoration: underline;
+  }
+}
+
+.av-items {
+  margin: -4px 0 16px;
+  padding-left: 1.75rem;
+  @media (min-width: 768px) {
+    padding-left: 2.5rem;
+  }
+  li {
+    margin-bottom: 6px;
+    line-height: 1.7;
+  }
+}
